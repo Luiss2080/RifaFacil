@@ -1,313 +1,223 @@
-# Especificación del MVP — RifaFácil
+# Especificación — RifaFacil
 
 > Documento vivo. Si una decisión cambia, se actualiza acá primero y después en el código.
 
 ## 1. Resumen
 
-**Propuesta de valor:** Que organizar una rifa no sea un caos de papelitos: números, vendedores, deudas y sorteo en una sola app.
+**Propuesta de valor:** Talonario digital por vendedor, con reservas, entregas de pollada y liquidación.
 
-**Problema:** Las rifas de colegios, clubes y juntas se llevan en hojas con números tachados; se pierde la cuenta de lo vendido y lo rendido y hay peleas por los deudores y el sorteo.
+**Cliente objetivo:** Clubes, parroquias y colegios. **Usuario principal:** organizador.
 
-**Cómo se resuelve hoy:** Hojas de papel, planillas y chats de WhatsApp.
+**Problema (por validar con entrevistas):** hoy se resuelve con cuaderno, planillas o mensajes sueltos, y cuesta:
+- Saber qué tiene cada vendedor.
+- Que no se bloqueen números sin pagar.
+- Distinguir reservado de cobrado.
+- No entregar dos veces la misma ración.
+- Cuadrar lo cobrado.
+- Que el resultado sea verificable.
 
-**Usuario objetivo:** Tesorero o encargado de una rifa de 50 a 1000 números, con varios vendedores (alumnos, socios, vecinos).
+**Métricas de éxito**
+- Cargar un registro nuevo en menos de 1 minuto.
+- Encontrar un registro existente en menos de 10 segundos.
+- Al menos un cliente del piloto acepta pagar después de dos semanas de uso.
 
-**Métricas de éxito del MVP:**
+## 2. Alcance
 
-- Ver de un vistazo cuántos números están libres, reservados y pagados.
-- Saber cuánto debe cada vendedor.
-- Hacer el sorteo de forma transparente y mostrar el reporte de recaudación.
+### Ya programado
+- Lista principal: ver registros y abrir uno.
+- Alta: cargar un registro nuevo con validación.
+- Detalle: ver el registro, sus movimientos y el total.
 
-## 2. Alcance del MVP
+### Incluido en la 1.0
+- Editar y borrar registros.
+- Números o raciones por vendedor.
+- Reservas con vencimiento.
+- Registro de pagos.
+- Entrega de pollada.
+- Liquidación por vendedor.
+- Sorteo registrado.
+- Respaldo y restauración de la base.
 
-### Incluido
-
-- Rifas con premio, precio por número y fecha de sorteo.
-- Grilla de números: libre, reservado o pagado.
-- Vendedores con su cuenta de lo vendido y lo rendido.
-- Lista de deudores con aviso por WhatsApp.
-- Sorteo aleatorio entre los números pagados.
-- Reporte de recaudación en PDF.
-
-### Fuera del MVP
-
-- Cuentas de usuario, inicio de sesión y multiusuario.
-- Servidor propio, nube o sincronización entre dispositivos.
-- Pagos en línea o pasarelas de cobro.
-- Publicación en App Store (iOS).
-- Cualquier servicio de pago o con costo recurrente.
+### Fuera de la 1.0
+- Facturación fiscal.
+- Cobros o pagos en línea dentro de la app.
+- Publicación en App Store.
+- Varios negocios en una misma instalación.
 
 ## 3. Reglas de negocio
 
-Reglas que el código **debe** cumplir. Cada una se cubre con pruebas automáticas cuando es lógica pura.
+### Generales
+- **RB-01** Ningún registro se guarda sin sus campos obligatorios.
+- **RB-02** Los montos son números mayores o iguales a cero, en bolivianos.
+- **RB-03** Las fechas se guardan en formato ISO y se muestran en formato local.
+- **RB-04** Toda acción que borra o anula pide confirmación.
+- **RB-05** Los totales y saldos se calculan desde los movimientos; no se escriben a mano.
 
-- **RN-01** Una rifa tiene números del 1 al total definido al crearla.
-- **RN-02** Un número puede estar libre, reservado o pagado; solo los pagados participan del sorteo.
-- **RN-03** Cada número vendido pertenece a un vendedor para saber quién rinde cuentas.
-- **RN-04** Un vendedor debe lo vendido menos lo que ya rindió (entregó) al tesorero.
-- **RN-05** El sorteo se hace una sola vez; el resultado queda guardado y no se puede repetir.
-- **RN-06** Si el número ganador no está pagado, el sorteo se repite solo entre los pagados (no puede ganar uno no pagado).
-- **RN-07** No se pueden cambiar el precio ni el total de números una vez vendido el primer número.
+### De la propuesta
+- **RP-01** Un número no se asigna dos veces.
+- **RP-02** Un número pagado nunca se libera solo.
+- **RP-03** Anular un pago devuelve el número a reservado.
+- **RP-04** No se entrega una ración sin pagar sin confirmación.
+- **RP-05** No se rinde más de lo cobrado.
+- **RP-06** Un sorteo hecho no se puede repetir sin anularlo con motivo.
 
 ## 4. Historias de usuario y criterios de aceptación
 
 Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pasa algo verificable.
 
-### HU-01 — Crear una rifa
+### HU-01 — Números o raciones por vendedor
 
-**Como** encargado **quiero** crear una rifa con premio, precio por número y fecha de sorteo **para** empezar a vender.
+**Como** organizador **quiero** números o raciones por vendedor **para** saber qué tiene cada vendedor.
 
-**Fase:** 2 — Rifas y grilla de números
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Criterios de aceptación:**
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando asigno un rango a un vendedor, entonces esos números quedan a su cargo.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Un número no se asigna dos veces».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-1. **Dado:** el formulario de rifa. **Cuando:** defino 200 números a 5 Bs. **Entonces:** se crea la grilla con 200 números libres.
-2. **Dado:** el formulario de rifa. **Cuando:** dejo el precio en 0. **Entonces:** no guarda y pide un precio mayor a 0.
+### HU-02 — Reservas con vencimiento
 
-Criterios comunes a toda historia:
+**Como** organizador **quiero** reservas con vencimiento **para** que no se bloqueen números sin pagar.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-### HU-02 — Controlar la grilla de números
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando reservo un número con fecha límite, entonces al vencer vuelve a estar disponible.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Un número pagado nunca se libera solo».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Como** encargado **quiero** marcar cada número como libre, reservado o pagado con su comprador **para** saber qué queda por vender.
+### HU-03 — Registro de pagos
 
-**Fase:** 2 — Rifas y grilla de números
+**Como** organizador **quiero** registro de pagos **para** distinguir reservado de cobrado.
 
-**Criterios de aceptación:**
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-1. **Dado:** una grilla con números libres. **Cuando:** toco el 15 y elijo «Pagado». **Entonces:** se asigna comprador y vendedor y el número cambia de color.
-2. **Dado:** un número pagado. **Cuando:** intento venderlo a otra persona. **Entonces:** la app lo bloquea y muestra quién lo tiene.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando marco un número como pagado, entonces suma a lo recaudado.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Anular un pago devuelve el número a reservado».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-Criterios comunes a toda historia:
+### HU-04 — Entrega de pollada
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Como** organizador **quiero** entrega de pollada **para** no entregar dos veces la misma ración.
 
-### HU-03 — Cuenta de cada vendedor
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Como** encargado **quiero** ver lo vendido y lo rendido por vendedor **para** cobrar a quien me debe.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando marco la entrega, entonces queda con hora y no se repite.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «No se entrega una ración sin pagar sin confirmación».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Fase:** 3 — Vendedores y rendiciones
+### HU-05 — Liquidación por vendedor
 
-**Criterios de aceptación:**
+**Como** organizador **quiero** liquidación por vendedor **para** cuadrar lo cobrado.
 
-1. **Dado:** un vendedor con 30 números pagados. **Cuando:** registro una rendición de 100 Bs. **Entonces:** su deuda baja en 100 Bs y queda el historial.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-Criterios comunes a toda historia:
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro un vendedor, entonces veo vendido, cobrado, rendido y por rendir.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «No se rinde más de lo cobrado».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+### HU-06 — Sorteo registrado
 
-### HU-04 — Deudores y avisos
+**Como** organizador **quiero** sorteo registrado **para** que el resultado sea verificable.
 
-**Como** encargado **quiero** ver la lista de deudores y avisarles por WhatsApp **para** recuperar el dinero antes del sorteo.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Fase:** 4 — Deudores y avisos
-
-**Criterios de aceptación:**
-
-1. **Dado:** vendedores con saldo pendiente. **Cuando:** abro Deudores. **Entonces:** veo la lista ordenada por monto.
-2. **Dado:** un deudor con teléfono. **Cuando:** toco «Avisar». **Entonces:** se abre WhatsApp con el mensaje prellenado.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-05 — Sorteo transparente
-
-**Como** encargado **quiero** sortear un ganador entre los números pagados **para** hacerlo justo y rápido.
-
-**Fase:** 5 — Sorteo y reporte
-
-**Criterios de aceptación:**
-
-1. **Dado:** una rifa con 120 números pagados. **Cuando:** toco «Sortear». **Entonces:** sale un ganador al azar entre esos 120 y queda guardado.
-2. **Dado:** una rifa ya sorteada. **Cuando:** intento sortear otra vez. **Entonces:** la app muestra el resultado anterior y no permite repetir.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-06 — Reporte de recaudación
-
-**Como** encargado **quiero** obtener un reporte en PDF **para** rendir cuentas.
-
-**Fase:** 5 — Sorteo y reporte
-
-**Criterios de aceptación:**
-
-1. **Dado:** una rifa terminada. **Cuando:** toco «Reporte». **Entonces:** se genera un PDF con recaudado, números vendidos, premio, ganador y rendiciones por vendedor.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando ejecuto el sorteo, entonces sale un número pagado y queda con fecha.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-06, entonces la app lo impide o lo avisa: «Un sorteo hecho no se puede repetir sin anularlo con motivo».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
+- `app/index.tsx` — Lista principal.
+- `app/nuevo.tsx` — Alta.
+- `app/detalle/[id].tsx` — Detalle.
+- HU-01: Grilla por vendedor.
+- HU-02: Reserva desde la grilla.
+- HU-03: Detalle del número.
+- HU-04: Lista de entregas con búsqueda.
+- HU-05: Liquidación y comprobante.
+- HU-06: Sorteo y resultado para compartir.
 
-| Pantalla | Qué muestra | Acciones principales |
-|---|---|---|
-| Inicio | Rifas activas con recaudado vs meta y días al sorteo | Crear rifa |
-| Formulario de rifa | Nombre, premio, precio, total de números, fecha de sorteo | Guardar |
-| Grilla de números | Cuadrícula con colores por estado y filtro | Tocar número, filtrar, buscar |
-| Detalle de número | Estado, comprador, teléfono, vendedor | Reservar, marcar pagado, liberar |
-| Vendedores | Lista con vendido, rendido y debe | Agregar vendedor, registrar rendición |
-| Deudores | Vendedores o compradores con saldo | Avisar por WhatsApp |
-| Sorteo | Botón de sorteo, número ganador y comprador | Sortear, compartir resultado |
-| Reporte | Resumen de recaudación | Compartir PDF |
-
-**Navegación:** la pantalla de inicio es el punto de partida; desde ahí se llega a cada sección con un toque y se vuelve con el botón atrás. Las acciones frecuentes (nuevo registro) están siempre a la vista. La navegación se implementa con Expo Router (rutas por archivo en `app/`).
+Detalle en [PANTALLAS.md](PANTALLAS.md).
 
 ## 6. Modelo de datos
-
-Base SQLite local versionada con `PRAGMA user_version`. Las fechas se guardan como texto ISO 8601 y los montos como números reales (en bolivianos).
-
-### `rifas`
-
-Cada rifa con premio, precio y fecha de sorteo.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `nombre` | TEXT | Obligatorio |
-| `premio` | TEXT | Obligatorio |
-| `precio_numero` | REAL | Obligatorio |
-| `total_numeros` | INTEGER | Obligatorio |
-| `fecha_sorteo` | TEXT | Opcional |
-
-### `vendedores`
-
-Personas que venden números.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `nombre` | TEXT | Obligatorio |
-| `telefono` | TEXT | Opcional |
-
-### `numeros`
-
-Cada número con su estado y comprador.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `rifa_id` | INTEGER | Obligatorio; Referencia a rifas (se borra en cascada) |
-| `numero` | INTEGER | Obligatorio |
-| `comprador` | TEXT | Opcional |
-| `telefono` | TEXT | Opcional |
-| `vendedor_id` | INTEGER | Referencia a vendedores |
-| `estado` | TEXT | Obligatorio; Por defecto “libre” |
-| `fecha_pago` | TEXT | Opcional |
-
-Restricciones: `UNIQUE (rifa_id, numero)`.
-
-### `sorteos`
-
-Resultado del sorteo con su fecha.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `rifa_id` | INTEGER | Obligatorio; Referencia a rifas (se borra en cascada) |
-| `numero_ganador` | INTEGER | Obligatorio |
-| `fecha` | TEXT | Obligatorio |
-
-Detalle de la política de migraciones: nunca editar una migración publicada; agregar una nueva al final de la lista en `src/db/schema.ts`.
+Tablas actuales: `rifas`, `vendedores`, `numeros`, `sorteos`. Cambios previstos y SQL en [DATOS.md](DATOS.md).
 
 ## 7. Casos borde a contemplar
-
-- Se vende un número reservado vencido: el encargado decide si lo libera.
-- Dos vendedores reclaman el mismo número: gana el primer registro guardado.
-- Rifa con ganador no encontrado (nadie pagó): el sorteo avisa que no hay números pagados.
-- Se agrega un número extra a la rifa: solo mientras no se haya vendido ninguno.
+- Base vacía en el primer uso.
+- Nombres repetidos, textos muy largos y caracteres especiales.
+- Permiso de cámara, ubicación o avisos denegado.
+- La app se cierra en medio de un guardado.
+- Cambio de fecha o zona horaria del teléfono.
+- Un número no se asigna dos veces.
+- Un número pagado nunca se libera solo.
+- Anular un pago devuelve el número a reservado.
+- No se entrega una ración sin pagar sin confirmación.
+- No se rinde más de lo cobrado.
+- Un sorteo hecho no se puede repetir sin anularlo con motivo.
 
 ## 8. Requisitos no funcionales
+- Uso sin conexión en todo lo que no dependa de un servidor.
+- Textos en español.
+- Listas fluidas con 1.000 registros.
+- Botones táctiles de al menos 44 puntos y buen contraste.
+- Datos personales mínimos y borrables.
 
-- **Offline total:** ninguna función del MVP requiere internet.
-- **Rendimiento:** la app abre en menos de 2 segundos; las listas responden de inmediato con cientos de registros (consultas con índices y listas virtualizadas).
-- **Privacidad:** los datos nunca salen del teléfono, salvo lo que el usuario comparte a propósito.
-- **Idioma y formato:** español de Bolivia, montos en bolivianos (Bs) con dos decimales, fechas día/mes/año.
-- **Usabilidad:** botones grandes, formularios cortos y flujos de pocos toques; pensado para usarse de pie y con una mano.
-- **Accesibilidad básica:** contraste suficiente, etiquetas de accesibilidad en botones y tamaño de texto que respeta el ajuste del sistema.
-- **Calidad:** `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en cada commit (CI en GitHub Actions).
-- **Compatibilidad:** Android 8 o superior (probado con Expo Go y con el APK).
-
-### Capacidades de Expo que usa
-
-| Paquete | Para qué | Permiso |
-|---|---|---|
-| `expo-print` | Generar PDF desde HTML | — |
-| `expo-sharing` | Compartir PDF, CSV o respaldos con otras apps | — |
+### Capacidades que usa
+| Módulo | Para qué |
+|---|---|
+| expo-sqlite | Datos locales |
+| expo-sharing | Compartir archivos |
 
 ## 9. Riesgos y mitigaciones
-
 | Riesgo | Mitigación |
 |---|---|
-| Dudas sobre la limpieza del sorteo | Sorteo guardado con fecha y total de participantes; reporte compartible. |
-| Grillas grandes lentas | Lista virtualizada y consultas indexadas por rifa y número. |
-| Cambios de esquema que rompan datos | Migraciones con `PRAGMA user_version`; nunca editar una migración publicada |
-| El alcance crece | Todo lo que no esté en la sección 2 va a «Después del MVP» en el [ROADMAP](ROADMAP.md) |
+| El problema no es lo bastante importante | Entrevistar antes de construir |
+| Cargar datos a mano cansa | Medir el tiempo de carga en el piloto |
+| Se pierde o daña el teléfono | Respaldo y restauración |
+| Permiso denegado | Alternativa manual en cada función |
 
-## 10. Criterios para lanzar el MVP (v1.0.0)
-
-- [ ] Todas las historias de la sección 4 cumplen sus criterios de aceptación.
-- [ ] Todas las reglas de negocio de la sección 3 tienen pruebas o verificación manual.
-- [ ] Probado en un teléfono Android real, en modo avión.
-- [ ] APK generado con `npm run build:apk` e instalado en un teléfono limpio.
-- [ ] README con capturas de pantalla y CHANGELOG actualizado.
-- [ ] Release v1.0.0 publicado con el APK adjunto.
+## 10. Criterios para lanzar la 1.0.0
+- [ ] Todas las historias aceptadas.
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
-
-| Término | Significado en RifaFácil |
-|---|---|
-| `rifas` | Cada rifa con premio, precio y fecha de sorteo. |
-| `vendedores` | Personas que venden números. |
-| `numeros` | Cada número con su estado y comprador. |
-| `sorteos` | Resultado del sorteo con su fecha. |
-| `numeros.estado` | Valores: libre, reservado, pagado |
+- **rifas**: tabla con nombre, premio, precio numero, total numeros, fecha sorteo.
+- **vendedores**: tabla con nombre, telefono.
+- **numeros**: tabla con rifa id, numero, comprador, telefono, vendedor id, estado, fecha pago.
+- **sorteos**: tabla con rifa id, numero ganador, fecha.
 
 ## 12. Mensajes estándar
-
 | Situación | Mensaje |
 |---|---|
-| Campo obligatorio vacío | Completá este campo |
-| Número inválido | Ingresá un número válido |
-| Monto cero o negativo | El monto debe ser mayor a 0 |
-| Fecha inválida | Fecha no válida |
-| Guardado correcto | Guardado |
-| Error al guardar | No se pudo guardar. Intentá de nuevo |
-| Confirmar borrado | ¿Borrar «{nombre}»? No se puede deshacer |
-| Lista vacía | Todavía no hay nada acá. Tocá «+» para empezar |
+| Guardado | Guardado correctamente. |
+| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Campo vacío | Completá este campo. |
+| Lista vacía | Todavía no hay registros. |
+| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| RP-01 | Un número no se asigna dos veces. |
+| RP-02 | Un número pagado nunca se libera solo. |
+| RP-03 | Anular un pago devuelve el número a reservado. |
+| RP-04 | No se entrega una ración sin pagar sin confirmación. |
+| RP-05 | No se rinde más de lo cobrado. |
+| RP-06 | Un sorteo hecho no se puede repetir sin anularlo con motivo. |
 
 ## 13. Trazabilidad
-
-| Historia | Fase | Casos de prueba |
-|---|---|---|
-| HU-01 Crear una rifa | 2 | CP-01-1, CP-01-2 |
-| HU-02 Controlar la grilla de números | 2 | CP-02-1, CP-02-2 |
-| HU-03 Cuenta de cada vendedor | 3 | CP-03-1 |
-| HU-04 Deudores y avisos | 4 | CP-04-1, CP-04-2 |
-| HU-05 Sorteo transparente | 5 | CP-05-1, CP-05-2 |
-| HU-06 Reporte de recaudación | 5 | CP-06-1 |
+| Historia | Regla | Pantalla | Datos |
+|---|---|---|---|
+| HU-01 | RP-01 | Grilla por vendedor | numeros(rifa_id, numero, vendedor_id, estado) |
+| HU-02 | RP-02 | Reserva desde la grilla | numeros(reservado_hasta, comprador) |
+| HU-03 | RP-03 | Detalle del número | pagos(numero_id, monto, fecha, medio) |
+| HU-04 | RP-04 | Lista de entregas con búsqueda | entregas(numero_id, fecha) |
+| HU-05 | RP-05 | Liquidación y comprobante | rendiciones(vendedor_id, monto, fecha) |
+| HU-06 | RP-06 | Sorteo y resultado para compartir | sorteos(rifa_id, numero_id, fecha) |
 
 ## 14. Documentos relacionados
-
-- [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [BACKLOG.md](BACKLOG.md) · [ROADMAP.md](ROADMAP.md) · [PLANNING.md](PLANNING.md)
+[PROPUESTA.md](PROPUESTA.md) · [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md) · [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [ARQUITECTURA.md](ARQUITECTURA.md)

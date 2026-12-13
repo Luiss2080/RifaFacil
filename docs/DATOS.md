@@ -1,249 +1,161 @@
-# Modelo de datos — RifaFácil
+# Modelo de datos — RifaFacil
 
-> Diseño detallado de la base SQLite: campos, validaciones, consultas y migraciones. Complementa la sección 6 de [SPEC.md](SPEC.md).
+Base SQLite local (expo-sqlite). La parte 1 describe **las tablas que ya existen en el código**; la parte 2, los **cambios propuestos** para la propuesta.
 
-## 1. Convenciones
+## Convenciones
+- Claves `id INTEGER PRIMARY KEY AUTOINCREMENT`; referencias `<entidad>_id`.
+- Fechas como texto ISO 8601. Importes como `REAL`, redondeados a 2 decimales al calcular.
+- Las migraciones van en `src/db/schema.ts`: se agrega una al final y **nunca se edita una publicada**.
+- Activar `PRAGMA foreign_keys = ON` y usar transacciones cuando se escriben varias tablas.
+- Consultas siempre con parámetros, sin concatenar texto del usuario.
 
-- Base local `SQLite` con `expo-sqlite`; versión del esquema en `PRAGMA user_version`.
-- Claves primarias `INTEGER AUTOINCREMENT` llamadas `id`.
-- Fechas como texto ISO `AAAA-MM-DD` (y `AAAA-MM-DDTHH:MM` cuando hay hora). Nunca se guardan textos como «hoy».
-- Montos como `REAL` en bolivianos; se redondean a 2 decimales al guardar y se formatean al mostrar.
-- Booleanos como `INTEGER` 0/1.
-- Los textos se guardan sin espacios sobrantes (`trim()`).
-- Todas las consultas usan parámetros (`?`), nunca concatenan texto del usuario.
-- Las claves foráneas se activan con `PRAGMA foreign_keys = ON` al abrir la base.
+## 1. Tablas actuales
 
-## 2. Relaciones
+### `rifas`
 
-| Campo | Apunta a | Comportamiento |
+| Campo | Tipo | Descripción |
 |---|---|---|
-| `numeros.rifa_id` | `rifas` | Al borrar el padre se borran los hijos |
-| `numeros.vendedor_id` | `vendedores` | Sin borrado en cascada |
-| `sorteos.rifa_id` | `rifas` | Al borrar el padre se borran los hijos |
+| id | INTEGER | Clave primaria |
+| nombre | TEXT | Texto |
+| premio | TEXT | Texto |
+| precio_numero | REAL | Importe en Bs, mayor o igual a 0 |
+| total_numeros | REAL | Importe en Bs, mayor o igual a 0 |
+| fecha_sorteo | TEXT | Fecha en formato ISO 8601 |
 
-```
-rifas  ──<  numeros, sorteos
-vendedores  ──<  numeros
-numeros
-sorteos
-```
+### `vendedores`
 
-## 3. Detalle por tabla
-
-### 3.1 `rifas`
-
-Cada rifa con premio, precio y fecha de sorteo.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `nombre` | TEXT → `string` | Texto | Obligatorio; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí nombre» |
-| `premio` | TEXT → `string` | Texto largo | Obligatorio; Hasta 280 caracteres | «Máximo 280 caracteres» |
-| `precio_numero` | REAL → `number` | Numérico decimal | Obligatorio; Mayor a 0; Hasta 2 decimales | «Ingresá un monto mayor a 0» |
-| `total_numeros` | INTEGER → `number` | Numérico decimal | Obligatorio; Mayor o igual a 0; Hasta 2 decimales | «Ingresá un número válido» |
-| `fecha_sorteo` | TEXT → `string \| null` | Fecha | Opcional; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_rifas_fecha_sorteo ON rifas(fecha_sorteo);
-```
-
-**Consultas base** (en `src/db/rifas.ts`):
-
-```ts
-listar(): Promise<Rifa[]>            // SELECT * FROM rifas ORDER BY id DESC
-obtener(id: number): Promise<Rifa | null>   // SELECT * FROM rifas WHERE id = ?
-crear(datos: NuevoRifa): Promise<number>   // INSERT INTO rifas (nombre, premio, precio_numero, total_numeros, fecha_sorteo) VALUES (?, ?, ?, ?, ?)
-actualizar(id: number, datos: NuevoRifa): Promise<void>   // UPDATE rifas SET nombre = ?, premio = ?, precio_numero = ?, total_numeros = ?, fecha_sorteo = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM rifas WHERE id = ?
-```
-
-### 3.2 `vendedores`
-
-Personas que venden números.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `nombre` | TEXT → `string` | Texto | Obligatorio; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí nombre» |
-| `telefono` | TEXT → `string \| null` | Teléfono | Opcional; Solo dígitos, 7 a 15 caracteres (se ignoran espacios y guiones) | «Teléfono no válido» |
-
-**Consultas base** (en `src/db/vendedores.ts`):
-
-```ts
-listar(): Promise<Vendedor[]>            // SELECT * FROM vendedores ORDER BY id DESC
-obtener(id: number): Promise<Vendedor | null>   // SELECT * FROM vendedores WHERE id = ?
-crear(datos: NuevoVendedor): Promise<number>   // INSERT INTO vendedores (nombre, telefono) VALUES (?, ?)
-actualizar(id: number, datos: NuevoVendedor): Promise<void>   // UPDATE vendedores SET nombre = ?, telefono = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM vendedores WHERE id = ?
-```
-
-### 3.3 `numeros`
-
-Cada número con su estado y comprador.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `rifa_id` | INTEGER → `number` | Selector de rifas | Obligatorio; Debe existir en `rifas` | «Elegí un registro» |
-| `numero` | INTEGER → `number` | Numérico entero | Obligatorio; Entero mayor o igual a 0 | «Ingresá un número entero» |
-| `comprador` | TEXT → `string \| null` | Texto | Opcional; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí comprador» |
-| `telefono` | TEXT → `string \| null` | Teléfono | Opcional; Solo dígitos, 7 a 15 caracteres (se ignoran espacios y guiones) | «Teléfono no válido» |
-| `vendedor_id` | INTEGER → `number \| null` | Selector de vendedores | Opcional; Debe existir en `vendedores` | «Elegí un registro» |
-| `estado` | TEXT → `string` | Selector / fichas | Obligatorio; Uno de: `libre`, `reservado`, `pagado`; Valor inicial `libre` | «Elegí una opción» |
-| `fecha_pago` | TEXT → `string \| null` | Fecha | Opcional; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-
-**Restricciones de tabla:** `UNIQUE (rifa_id, numero)`.
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_numeros_rifa_id ON numeros(rifa_id);
-CREATE INDEX IF NOT EXISTS idx_numeros_vendedor_id ON numeros(vendedor_id);
-CREATE INDEX IF NOT EXISTS idx_numeros_estado ON numeros(estado);
-CREATE INDEX IF NOT EXISTS idx_numeros_fecha_pago ON numeros(fecha_pago);
-```
-
-**Consultas base** (en `src/db/numeros.ts`):
-
-```ts
-listar(): Promise<Numero[]>            // SELECT * FROM numeros ORDER BY id DESC
-obtener(id: number): Promise<Numero | null>   // SELECT * FROM numeros WHERE id = ?
-crear(datos: NuevoNumero): Promise<number>   // INSERT INTO numeros (rifa_id, numero, comprador, telefono, vendedor_id, estado, fecha_pago) VALUES (?, ?, ?, ?, ?, ?, ?)
-actualizar(id: number, datos: NuevoNumero): Promise<void>   // UPDATE numeros SET rifa_id = ?, numero = ?, comprador = ?, telefono = ?, vendedor_id = ?, estado = ?, fecha_pago = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM numeros WHERE id = ?
-listarPorRifa(rifa_id: number): Promise<Numero[]>   // WHERE rifa_id = ?
-listarPorVendedor(vendedor_id: number): Promise<Numero[]>   // WHERE vendedor_id = ?
-```
-
-### 3.4 `sorteos`
-
-Resultado del sorteo con su fecha.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `rifa_id` | INTEGER → `number` | Selector de rifas | Obligatorio; Debe existir en `rifas` | «Elegí un registro» |
-| `numero_ganador` | INTEGER → `number` | Numérico entero | Obligatorio; Entero mayor o igual a 0 | «Ingresá un número entero» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_sorteos_rifa_id ON sorteos(rifa_id);
-CREATE INDEX IF NOT EXISTS idx_sorteos_fecha ON sorteos(fecha);
-```
-
-**Consultas base** (en `src/db/sorteos.ts`):
-
-```ts
-listar(): Promise<Sorteo[]>            // SELECT * FROM sorteos ORDER BY id DESC
-obtener(id: number): Promise<Sorteo | null>   // SELECT * FROM sorteos WHERE id = ?
-crear(datos: NuevoSorteo): Promise<number>   // INSERT INTO sorteos (rifa_id, numero_ganador, fecha) VALUES (?, ?, ?)
-actualizar(id: number, datos: NuevoSorteo): Promise<void>   // UPDATE sorteos SET rifa_id = ?, numero_ganador = ?, fecha = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM sorteos WHERE id = ?
-listarPorRifa(rifa_id: number): Promise<Sorteo[]>   // WHERE rifa_id = ?
-```
-
-## 4. Tipos TypeScript
-
-Copiar a `src/db/tipos.ts`:
-
-```ts
-export interface Rifa {
-  id: number;
-  nombre: string;
-  premio: string;
-  precio_numero: number;
-  total_numeros: number;
-  fecha_sorteo: string | null;
-}
-export type NuevoRifa = Omit<Rifa, 'id'>;
-
-export interface Vendedor {
-  id: number;
-  nombre: string;
-  telefono: string | null;
-}
-export type NuevoVendedor = Omit<Vendedor, 'id'>;
-
-export interface Numero {
-  id: number;
-  rifa_id: number;
-  numero: number;
-  comprador: string | null;
-  telefono: string | null;
-  vendedor_id: number | null;
-  estado: string;
-  fecha_pago: string | null;
-}
-export type NuevoNumero = Omit<Numero, 'id'>;
-
-export interface Sorteo {
-  id: number;
-  rifa_id: number;
-  numero_ganador: number;
-  fecha: string;
-}
-export type NuevoSorteo = Omit<Sorteo, 'id'>;
-
-```
-
-## 5. Valores permitidos (enumeraciones)
-
-SQLite no tiene tipo enumerado: se valida en la capa de datos y se muestra con la etiqueta de la tabla.
-
-**`numeros.estado`**
-
-| Valor guardado | Etiqueta en pantalla |
-|---|---|
-| `libre` | Libre |
-| `reservado` | Reservado |
-| `pagado` | Pagado |
-
-```ts
-export const NUMEROS_ESTADO = ['libre', 'reservado', 'pagado'] as const;
-```
-
-## 6. Migraciones
-
-Migración 1 = esquema inicial (ya en `src/db/schema.ts`). Cada cambio posterior es una migración nueva al final de la lista; nunca se edita una ya publicada.
-
-| Versión | Fase | Motivo |
+| Campo | Tipo | Descripción |
 |---|---|---|
-| 2 | 3 | Registrar lo que cada vendedor entrega al tesorero (la deuda = vendido − rendido). |
-| 3 | 4 | Plantilla del aviso por WhatsApp. |
+| id | INTEGER | Clave primaria |
+| nombre | TEXT | Texto |
+| telefono | TEXT | Teléfono con código de país para WhatsApp |
 
-**Migración 2** (fase 3)
+### `numeros`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| rifa_id | INTEGER | Referencia a la tabla relacionada |
+| numero | INTEGER | Número |
+| comprador | TEXT | Texto |
+| telefono | TEXT | Teléfono con código de país para WhatsApp |
+| vendedor_id | INTEGER | Referencia a la tabla relacionada |
+| estado | TEXT | Texto |
+| fecha_pago | TEXT | Fecha en formato ISO 8601 |
+
+### `sorteos`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| rifa_id | INTEGER | Referencia a la tabla relacionada |
+| numero_ganador | INTEGER | Número |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+
+## 2. Cambios propuestos
+
+El SQL es una guía. Antes de aplicarlo, comparalo con las tablas actuales: si un concepto ya existe con otro nombre, reutilizalo en lugar de duplicarlo, y definí las referencias y valores por defecto.
+
+### HU-01 Números o raciones por vendedor
+
+La tabla `numeros` ya tiene los campos necesarios (rifa_id, numero, vendedor_id, estado).
+
+Regla a respetar: Un número no se asigna dos veces.
+
+### HU-02 Reservas con vencimiento
+
+Columnas nuevas en `numeros`:
 
 ```sql
-CREATE TABLE rendiciones (id INTEGER PRIMARY KEY AUTOINCREMENT, vendedor_id INTEGER NOT NULL REFERENCES vendedores(id) ON DELETE CASCADE, rifa_id INTEGER NOT NULL REFERENCES rifas(id) ON DELETE CASCADE, monto REAL NOT NULL, fecha TEXT NOT NULL);
+ALTER TABLE numeros ADD COLUMN reservado_hasta TEXT;
 ```
 
-**Migración 3** (fase 4)
+- `reservado_hasta`: fecha en formato iso 8601.
+
+Regla a respetar: Un número pagado nunca se libera solo.
+
+### HU-03 Registro de pagos
+
+Tabla nueva `pagos`:
 
 ```sql
-CREATE TABLE ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL);
+CREATE TABLE pagos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  numero_id INTEGER,
+  monto REAL,
+  fecha TEXT,
+  medio TEXT
+);
 ```
 
-## 7. Esquema inicial completo
+- `numero_id`: referencia a la tabla relacionada.
+- `monto`: importe en bs, mayor o igual a 0.
+- `fecha`: fecha en formato iso 8601.
+- `medio`: texto.
+
+Regla a respetar: Anular un pago devuelve el número a reservado.
+
+### HU-04 Entrega de pollada
+
+Tabla nueva `entregas`:
 
 ```sql
-CREATE TABLE rifas (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL, premio TEXT NOT NULL, precio_numero REAL NOT NULL, total_numeros INTEGER NOT NULL, fecha_sorteo TEXT);
-CREATE TABLE vendedores (id INTEGER PRIMARY KEY AUTOINCREMENT, nombre TEXT NOT NULL, telefono TEXT);
-CREATE TABLE numeros (id INTEGER PRIMARY KEY AUTOINCREMENT, rifa_id INTEGER NOT NULL REFERENCES rifas(id) ON DELETE CASCADE, numero INTEGER NOT NULL, comprador TEXT, telefono TEXT, vendedor_id INTEGER REFERENCES vendedores(id) ON DELETE SET NULL, estado TEXT NOT NULL DEFAULT 'libre', fecha_pago TEXT, UNIQUE (rifa_id, numero));
-CREATE TABLE sorteos (id INTEGER PRIMARY KEY AUTOINCREMENT, rifa_id INTEGER NOT NULL REFERENCES rifas(id) ON DELETE CASCADE, numero_ganador INTEGER NOT NULL, fecha TEXT NOT NULL);
+CREATE TABLE entregas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  numero_id INTEGER,
+  fecha TEXT
+);
 ```
 
-## 8. Reglas de integridad que NO delega a la base
+- `numero_id`: referencia a la tabla relacionada.
+- `fecha`: fecha en formato iso 8601.
 
-- **RN-01** Una rifa tiene números del 1 al total definido al crearla.
-- **RN-02** Un número puede estar libre, reservado o pagado; solo los pagados participan del sorteo.
-- **RN-03** Cada número vendido pertenece a un vendedor para saber quién rinde cuentas.
-- **RN-04** Un vendedor debe lo vendido menos lo que ya rindió (entregó) al tesorero.
-- **RN-05** El sorteo se hace una sola vez; el resultado queda guardado y no se puede repetir.
-- **RN-06** Si el número ganador no está pagado, el sorteo se repite solo entre los pagados (no puede ganar uno no pagado).
-- **RN-07** No se pueden cambiar el precio ni el total de números una vez vendido el primer número.
+Regla a respetar: No se entrega una ración sin pagar sin confirmación.
 
-Estas reglas se implementan en `src/lib/` como funciones puras y se prueban de forma automática (ver [PRUEBAS.md](PRUEBAS.md)).
+### HU-05 Liquidación por vendedor
+
+Tabla nueva `rendiciones`:
+
+```sql
+CREATE TABLE rendiciones (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  vendedor_id INTEGER,
+  monto REAL,
+  fecha TEXT
+);
+```
+
+- `vendedor_id`: referencia a la tabla relacionada.
+- `monto`: importe en bs, mayor o igual a 0.
+- `fecha`: fecha en formato iso 8601.
+
+Regla a respetar: No se rinde más de lo cobrado.
+
+### HU-06 Sorteo registrado
+
+Columnas nuevas en `sorteos`:
+
+```sql
+ALTER TABLE sorteos ADD COLUMN numero_id INTEGER;
+```
+
+- `numero_id`: referencia a la tabla relacionada.
+
+Regla a respetar: Un sorteo hecho no se puede repetir sin anularlo con motivo.
+
+## 3. Integridad y validaciones
+- RP-01: Un número no se asigna dos veces. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-02: Un número pagado nunca se libera solo. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-03: Anular un pago devuelve el número a reservado. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-04: No se entrega una ración sin pagar sin confirmación. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-05: No se rinde más de lo cobrado. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-06: Un sorteo hecho no se puede repetir sin anularlo con motivo. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+
+## 4. Índices recomendados
+- Un índice por cada columna `_id` usada en listados.
+- Un índice por las fechas que se filtran.
+
+## 5. Respaldo y privacidad
+- Exportar todas las tablas a un archivo con fecha y permitir restaurarlo en una instalación limpia.
+- No guardar datos que ninguna pantalla use.
+- Borrar un registro borra también sus fotos y archivos.

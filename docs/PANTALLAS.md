@@ -1,349 +1,209 @@
-# Pantallas y flujos — RifaFácil
+# Pantallas — RifaFacil
 
-> Guía de interfaz para construir cada pantalla: ruta, contenido, estados y bosquejo. Complementa la sección 5 de [SPEC.md](SPEC.md).
+## Mapa de navegación
+```
+app/index.tsx  (Lista principal)
+├── app/nuevo.tsx  (Alta)
+├── app/detalle/[id].tsx  (Detalle)
+├── app/numeros-o-raciones-vendedor.tsx  (HU-01, propuesta)
+├── app/reservas-vencimiento.tsx  (HU-02, propuesta)
+├── app/registro-pagos.tsx  (HU-03, propuesta)
+├── app/entrega-pollada.tsx  (HU-04, propuesta)
+├── app/liquidacion-vendedor.tsx  (HU-05, propuesta)
+└── app/sorteo-registrado.tsx  (HU-06, propuesta)
+```
+Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
 
-## 1. Mapa de rutas
+## Elementos comunes
+- Encabezado con título y botón volver.
+- Botón principal abajo, visible con el teclado cerrado.
+- Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
+- Confirmación antes de borrar o anular.
 
-| Pantalla | Archivo (Expo Router) | Tipo |
-|---|---|---|
-| Inicio | `app/index.tsx` | Inicio |
-| Formulario de rifa | `app/formulario-de-rifa.tsx` | Formulario |
-| Grilla de números | `app/grilla-de-numeros.tsx` | Lista / vista |
-| Detalle de número | `app/detalle-de-numero.tsx` | Detalle |
-| Vendedores | `app/vendedores.tsx` | Lista / vista |
-| Deudores | `app/deudores.tsx` | Lista / vista |
-| Sorteo | `app/sorteo.tsx` | Lista / vista |
-| Reporte | `app/reporte.tsx` | Lista / vista |
+## Pantallas ya programadas
 
-**Convenciones de interfaz**
+### Lista principal — `app/index.tsx`
+- **Objetivo:** Ver registros y abrir uno.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-- Una acción principal por pantalla, en un botón grande abajo o en un botón flotante.
-- Los formularios se abren como pantalla completa, validan al enviar y muestran el error junto al campo.
-- Toda lista tiene estado vacío con una frase y un botón que lleva a la acción.
-- Las acciones que borran piden confirmación explícita con el nombre del registro.
-- El botón atrás nunca pierde datos sin avisar: si el formulario tiene cambios, se pregunta antes de salir.
-- Textos en español de Bolivia (voseo opcional, siempre claros); montos como `Bs 1.250,00`.
+### Alta — `app/nuevo.tsx`
+- **Objetivo:** Cargar un registro nuevo con validación.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-## 2. Detalle por pantalla
+### Detalle — `app/detalle/[id].tsx`
+- **Objetivo:** Ver el registro, sus movimientos y el total.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-### 2.1 Inicio
+## Pantallas de la propuesta
 
-- **Archivo:** `app/index.tsx`
-- **Qué muestra:** Rifas activas con recaudado vs meta y días al sorteo
-- **Acciones:** Crear rifa
+### HU-01 Números o raciones por vendedor — `app/numeros-o-raciones-vendedor.tsx`
 
-**Bosquejo**
+**Qué muestra:** Grilla por vendedor.
+
+**Objetivo:** saber qué tiene cada vendedor.
 
 ```
 ┌──────────────────────────────┐
-│ RifaFácil                    │
+│ ← Números o raciones por ven │
 ├──────────────────────────────┤
-│ [ Resumen y alertas ]        │
-│                              │
-│  ▸ Grilla de números        │
-│  ▸ Detalle de número        │
-│  ▸ Vendedores               │
-│  ▸ Deudores                 │
-│                              │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** asigno un rango a un vendedor → esos números quedan a su cargo.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Rifas activas con recaudado vs meta y días al sorteo |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un número no se asigna dos veces.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-02 Reservas con vencimiento — `app/reservas-vencimiento.tsx`
 
-### 2.2 Formulario de rifa
+**Qué muestra:** Reserva desde la grilla.
 
-- **Archivo:** `app/formulario-de-rifa.tsx`
-- **Qué muestra:** Nombre, premio, precio, total de números, fecha de sorteo
-- **Acciones:** Guardar
-- **Historias relacionadas:** HU-01, HU-02, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Campos del formulario**
-
-| Campo | Control | Obligatorio | Validación |
-|---|---|---|---|
-| nombre | Texto | Sí | Texto de 1 a 80 caracteres sin espacios sobrantes |
-| premio | Texto largo | Sí | Hasta 280 caracteres |
-| precio numero | Numérico decimal | Sí | Mayor a 0; Hasta 2 decimales |
-| total numeros | Numérico decimal | Sí | Mayor o igual a 0; Hasta 2 decimales |
-| fecha sorteo | Fecha | No | Fecha real en formato AAAA-MM-DD |
-
-**Bosquejo**
+**Objetivo:** que no se bloqueen números sin pagar.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Formulario de rifa          │
+│ ← Reservas con vencimiento   │
 ├──────────────────────────────┤
-│ nombre                       │
-│ [____________________]       │
-│ premio                       │
-│ [____________________]       │
-│ precio numero                │
-│ [____________________]       │
-│ total numeros                │
-│ [____________________]       │
-│ fecha sorteo                 │
-│ [____________________]       │
-│                              │
-│ [        Guardar        ]    │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** reservo un número con fecha límite → al vencer vuelve a estar disponible.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay rifas. Tocá «Guardar» para empezar. |
-| Con datos | Nombre, premio, precio, total de números, fecha de sorteo |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un número pagado nunca se libera solo.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-03 Registro de pagos — `app/registro-pagos.tsx`
 
-### 2.3 Grilla de números
+**Qué muestra:** Detalle del número.
 
-- **Archivo:** `app/grilla-de-numeros.tsx`
-- **Qué muestra:** Cuadrícula con colores por estado y filtro
-- **Acciones:** Tocar número, filtrar, buscar
-- **Historias relacionadas:** HU-01, HU-02, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** distinguir reservado de cobrado.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Grilla de números           │
+│ ← Registro de pagos          │
 ├──────────────────────────────┤
-│ comprador · rifa_id          │
-│ comprador · rifa_id          │
-│ comprador · rifa_id          │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** marco un número como pagado → suma a lo recaudado.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay numeros. Tocá «Tocar número» para empezar. |
-| Con datos | Cuadrícula con colores por estado y filtro |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Anular un pago devuelve el número a reservado.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-04 Entrega de pollada — `app/entrega-pollada.tsx`
 
-### 2.4 Detalle de número
+**Qué muestra:** Lista de entregas con búsqueda.
 
-- **Archivo:** `app/detalle-de-numero.tsx`
-- **Qué muestra:** Estado, comprador, teléfono, vendedor
-- **Acciones:** Reservar, marcar pagado, liberar
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** no entregar dos veces la misma ración.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Detalle de número           │
+│ ← Entrega de pollada         │
 ├──────────────────────────────┤
-│ comprador                    │
-│ Resumen / totales            │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
 ├──────────────────────────────┤
-│ • registro 1                 │
-│ • registro 2                 │
-│ • registro 3                 │
-│                         (+)  │
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** marco la entrega → queda con hora y no se repite.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay numeros. Tocá «Reservar» para empezar. |
-| Con datos | Estado, comprador, teléfono, vendedor |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «No se entrega una ración sin pagar sin confirmación.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-05 Liquidación por vendedor — `app/liquidacion-vendedor.tsx`
 
-### 2.5 Vendedores
+**Qué muestra:** Liquidación y comprobante.
 
-- **Archivo:** `app/vendedores.tsx`
-- **Qué muestra:** Lista con vendido, rendido y debe
-- **Acciones:** Agregar vendedor, registrar rendición
-- **Historias relacionadas:** HU-03, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** cuadrar lo cobrado.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Vendedores                  │
+│ ← Liquidación por vendedor   │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** abro un vendedor → veo vendido, cobrado, rendido y por rendir.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay vendedores. Tocá «Agregar vendedor» para empezar. |
-| Con datos | Lista con vendido, rendido y debe |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «No se rinde más de lo cobrado.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-06 Sorteo registrado — `app/sorteo-registrado.tsx`
 
-### 2.6 Deudores
+**Qué muestra:** Sorteo y resultado para compartir.
 
-- **Archivo:** `app/deudores.tsx`
-- **Qué muestra:** Vendedores o compradores con saldo
-- **Acciones:** Avisar por WhatsApp
-- **Historias relacionadas:** HU-02, HU-03, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** que el resultado sea verificable.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Deudores                    │
+│ ← Sorteo registrado          │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** ejecuto el sorteo → sale un número pagado y queda con fecha.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Vendedores o compradores con saldo |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un sorteo hecho no se puede repetir sin anularlo con motivo.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.7 Sorteo
-
-- **Archivo:** `app/sorteo.tsx`
-- **Qué muestra:** Botón de sorteo, número ganador y comprador
-- **Acciones:** Sortear, compartir resultado
-- **Historias relacionadas:** HU-01, HU-02, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Sorteo                      │
-├──────────────────────────────┤
-│ fecha · rifa_id              │
-│ fecha · rifa_id              │
-│ fecha · rifa_id              │
-│                              │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay sorteos. Tocá «Sortear» para empezar. |
-| Con datos | Botón de sorteo, número ganador y comprador |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.8 Reporte
-
-- **Archivo:** `app/reporte.tsx`
-- **Qué muestra:** Resumen de recaudación
-- **Acciones:** Compartir PDF
-- **Historias relacionadas:** HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Reporte                     │
-├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Resumen de recaudación |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-## 3. Flujos principales
-
-**HU-01 — Crear una rifa**
-
-```
-defino 200 números a 5 Bs  →  se crea la grilla con 200 números libres
-```
-
-**HU-02 — Controlar la grilla de números**
-
-```
-toco el 15 y elijo «Pagado»  →  se asigna comprador y vendedor y el número cambia de color
-```
-
-**HU-03 — Cuenta de cada vendedor**
-
-```
-registro una rendición de 100 Bs  →  su deuda baja en 100 Bs y queda el historial
-```
-
-**HU-04 — Deudores y avisos**
-
-```
-abro Deudores  →  veo la lista ordenada por monto
-```
-
-**HU-05 — Sorteo transparente**
-
-```
-toco «Sortear»  →  sale un ganador al azar entre esos 120 y queda guardado
-```
-
-**HU-06 — Reporte de recaudación**
-
-```
-toco «Reporte»  →  se genera un PDF con recaudado, números vendidos, premio, ganador y rendiciones por vendedor
-```
