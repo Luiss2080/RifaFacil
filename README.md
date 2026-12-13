@@ -12,6 +12,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Talonario digital por vendedor, con reservas, entregas de pollada y liquidación.
+
+**Para:** Clubes, parroquias y colegios · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - Rifas con premio, precio por número y fecha de sorteo.
