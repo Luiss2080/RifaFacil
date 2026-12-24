@@ -1,33 +1,42 @@
-import { router, useFocusEffect } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useState } from 'react';
-import { Text } from 'react-native';
+import { router } from 'expo-router';
 
-import { Boton } from '../src/components/Formulario';
-import { Pantalla } from '../src/components/Pantalla';
-import { Tarjeta } from '../src/components/Tarjeta';
-import { config } from '../src/config';
-import { listar } from '../src/db/repositorio';
-import type { Fila } from '../src/lib/modelo';
-import { colores } from '../src/theme';
+import { useSesion } from '../src/auth';
+import { AvatarUsuario } from '../src/components/AvatarUsuario';
+import { InicioOrganizador } from '../src/components/inicio/InicioOrganizador';
+import { InicioVendedor } from '../src/components/inicio/InicioVendedor';
+import { BotonRedondo, EncabezadoApp, Pulsa, useDialogos } from '../src/components/ui';
+import { useAvisos } from '../src/components/useAvisos';
+import { saludo } from '../src/lib/fechas';
 
 export default function Inicio() {
-  const db = useSQLiteContext();
-  const [filas, setFilas] = useState<Fila[]>([]);
+  const { usuario, salir, nombreRol } = useSesion();
+  const { confirmar } = useDialogos();
+  const { sinLeer } = useAvisos();
+  if (!usuario) return null;
 
-  useFocusEffect(
-    useCallback(() => {
-      listar(db).then(setFilas);
-    }, [db]),
+  async function confirmarSalida() {
+    if (await confirmar({ titulo: 'Cerrar sesión', mensaje: '¿Quieres salir de RifaFácil? Tus datos quedan guardados en el teléfono.', icono: 'log-out-outline', textoAceptar: 'Salir' })) void salir();
+  }
+
+  const encabezado = () => (
+    <EncabezadoApp
+      titulo={usuario.nombre.split(' ')[0]}
+      subtitulo={`${saludo()} · ${nombreRol}`}
+      solape={36}
+      altoMinimo={150}
+      izquierda={
+        <Pulsa onPress={() => router.push('/ajustes')} accessibilityLabel="Mi perfil">
+          <AvatarUsuario nombre={usuario.nombre} avatar={usuario.avatar} />
+        </Pulsa>
+      }
+      acciones={
+        <>
+          <BotonRedondo icono="notifications-outline" etiqueta="Avisos" contador={sinLeer || undefined} onPress={() => router.push('/notificaciones')} />
+          <BotonRedondo icono="log-out-outline" etiqueta="Cerrar sesión" onPress={confirmarSalida} />
+        </>
+      }
+    />
   );
 
-  return (
-    <Pantalla>
-      <Boton titulo={`Registrar ${config.uno}`} onPress={() => router.push('/nuevo')} />
-      {filas.length === 0 && <Text style={{ color: colores.textoSuave }}>Todavía no hay registros.</Text>}
-      {filas.map((fila) => (
-        <Tarjeta key={fila.id} titulo={fila.titulo} detalle={fila.detalle} onPress={() => router.push(`/detalle/${fila.id}`)} />
-      ))}
-    </Pantalla>
-  );
+  return usuario.rol === 'organizador' ? <InicioOrganizador usuarioId={usuario.id} encabezado={encabezado} /> : <InicioVendedor usuarioId={usuario.id} encabezado={encabezado} />;
 }
