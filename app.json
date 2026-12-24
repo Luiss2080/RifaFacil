@@ -4,21 +4,50 @@
     "slug": "rifafacil",
     "scheme": "rifafacil",
     "version": "0.1.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.rifafacil"
     },
     "android": {
-      "package": "com.luiss2080.rifafacil"
+      "package": "com.luiss2080.rifafacil",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#E11D48"
+      }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#E11D48"
+        }
+      ],
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "RifaFácil usa tus fotos solo para tu foto de perfil, que queda guardada en este teléfono."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "RifaFácil",
+      "themeColor": "#E11D48",
+      "backgroundColor": "#FFF1F2"
     }
   }
 }
