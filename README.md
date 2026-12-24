@@ -14,7 +14,7 @@
 <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
 </p>
 
-[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+[💡 Propuesta](#-propuesta) · [📱 Capturas](#-capturas) · [🚀 Características](#-características) · [📝 Cómo se usa](#-cómo-se-usa) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
 
 </div>
 
@@ -24,21 +24,62 @@
 
 Talonario digital por vendedor, con reservas, entregas de pollada y liquidación.
 
-**Para:** Clubes, parroquias y colegios · **Estado:** en desarrollo (base programada, sin probar en teléfono)
+**Para:** Clubes, parroquias y colegios · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono)
+
+## 📱 Capturas
+
+| Inicio | Formulario | Detalle |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/inicio.png" width="240" alt="Lista de registros de RifaFacil"/> | <img src="docs/screenshots/nuevo.png" width="240" alt="Formulario para registrar rifa"/> | <img src="docs/screenshots/detalle.png" width="240" alt="Detalle de un registro de RifaFacil"/> |
+
+Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
 
 ## 🚀 Características
 
 ### Ya programado
 - Lista y alta, pantalla de detalle y formularios: rifas con números vendidos y recaudado.
+- Registro de números pagados.
 - Base de datos local SQLite y validaciones con pruebas.
 
 ### Planificado
+- [ ] Editar y borrar registros
 - [ ] Números o raciones por vendedor
 - [ ] Reservas con vencimiento
-- [ ] Registro de pagos
 - [ ] Entrega de pollada
 - [ ] Liquidación por vendedor
 - [ ] Sorteo registrado
+
+## 📝 Cómo se usa
+
+1. En **Inicio**, toca **Registrar rifa** y completa el formulario.
+2. Toca un registro de la lista para volver a abrirlo; al guardar uno nuevo se abre solo.
+3. En el detalle se ve **recaudado** y se agregan: números vendidos.
+
+### Datos que registra
+
+**Rifa**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Nombre de la rifa | Texto | Sí |
+| Premio | Texto | Sí |
+| Precio por número (Bs) | Número mayor que cero | Sí |
+| Cantidad de números | Número mayor que cero | Sí |
+
+**Números vendidos**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Número | Número mayor que cero | Sí |
+| Comprador | Texto | Sí |
+| Teléfono | Texto | No |
+
+### Reglas que aplica la app
+
+- Solo se aceptan números entre 1 y el total de la rifa.
+- Cada número vendido se registra directamente como pagado.
+- Lo recaudado es el precio por número × los números pagados.
+- Los datos se guardan solo en el dispositivo: no hay cuentas, servidor ni copia de seguridad.
 
 ## 🧰 Stack
 
