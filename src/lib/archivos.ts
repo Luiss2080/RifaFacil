@@ -1,4 +1,4 @@
-/** Archivos según la plataforma: fotos de asistencia, exportaciones y respaldos. */
+/** Archivos según la plataforma: fotos de perfil, exportaciones y respaldos. */
 import * as DocumentPicker from 'expo-document-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';

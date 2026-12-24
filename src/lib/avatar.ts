@@ -4,7 +4,7 @@
  */
 
 export const ICONOS_AVATAR = ['person', 'happy', 'flower', 'star', 'heart', 'leaf', 'sunny', 'storefront', 'football', 'musical-notes', 'paw', 'diamond'] as const;
-export const COLORES_AVATAR = ['#6d28d9', '#8b5cf6', '#db2777', '#ea580c', '#d97706', '#16a34a', '#0d9488', '#2563eb', '#1e1b4b'] as const;
+export const COLORES_AVATAR = ['#e11d48', '#9f1239', '#7c3aed', '#ea580c', '#d97706', '#16a34a', '#0d9488', '#2563eb', '#4c0519'] as const;
 
 export type IconoAvatar = (typeof ICONOS_AVATAR)[number];
 export type Avatar = { icono: IconoAvatar; color: string };

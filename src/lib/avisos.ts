@@ -86,3 +86,5 @@ export function avisosReclamos(reclamos: { id: number; estado: string; tema: str
     .filter((r) => r.estado !== 'abierto')
     .map((r) => ({ clave: `reclamo:${r.id}:${r.estado}`, tipo: 'reclamo' as const, titulo: r.estado === 'resuelto' ? 'Tu reclamo se resolvió' : 'Tu reclamo está en revisión', mensaje: r.estado === 'resuelto' ? 'El organizador te respondió. Toca para leer la respuesta.' : 'El organizador ya lo está viendo.', ruta: '/reclamos' }));
 }
+
+export const sinLeer = (lista: { leido_en: string | null }[]) => lista.filter((a) => !a.leido_en).length;
