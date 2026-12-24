@@ -7,6 +7,12 @@
 >
 > Modelo seguido: `CuentaClara/docs/IMAGENES-CODEX.md` y `PasanakuYa/docs/IMAGENES-CODEX.md`.
 
+> **Estado (24/12/2026): todas las imágenes de `assets/images/` son PROVISIONALES.** Codex se quedó sin cupo
+> hasta el 26/12; se generaron con `scripts/imagenes-provisionales.js` (Node, sin dependencias): degradados
+> frambuesa y figuras vectoriales (boletos, grilla, trofeo, plato, recibo), sin texto, con las mismas rutas y
+> medidas finales. Cuando haya cupo, genera cada prompt de abajo y reemplaza el archivo con el mismo nombre
+> (commit «Imagen: <nombre>»). El código no cambia.
+
 ## Cómo usar este archivo
 
 1. Copia cada prompt (bloque de código) tal cual en Codex.
