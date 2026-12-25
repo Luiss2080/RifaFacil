@@ -6,7 +6,8 @@ import { Image, View } from 'react-native';
 import { useSesion } from '../src/auth';
 import { CampoFecha } from '../src/components/rifa/piezas';
 import { Text } from '../src/components/Texto';
-import { Aparece, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, FilaCampos, Hoja, Pantalla, Pulsa, Rejilla, TituloSeccion, useDialogos } from '../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, FilaCampos, Hoja, Pantalla, Pulsa, Rejilla, TituloSeccion, useDialogos } from '../src/components/ui';
+import { volver } from '../src/components/useCarga';
 import { usePaleta } from '../src/components/vista';
 import { crearRifa, editarRifa, numeroMasAltoUsado, obtenerRifa } from '../src/db/rifas';
 import { sumarDias } from '../src/lib/fechas';
@@ -45,7 +46,7 @@ export default function FormRifa() {
     if (!editando) return;
     (async () => {
       const r = await obtenerRifa(db, editando);
-      if (!r) {
+      if (!r || r.organizador_id !== usuario?.id) {
         await avisar({ titulo: 'La rifa ya no existe', tipo: 'error' });
         router.back();
         return;
@@ -92,6 +93,9 @@ export default function FormRifa() {
   const precioNumero = Number(precio.replace(',', '.'));
   const totalNumero = Number(total);
   const pollada = tipo === 'pollada';
+
+  // Solo el organizador crea y edita rifas: el vendedor que llega por URL ve un aviso.
+  if (usuario?.rol !== 'organizador') return <Pantalla encabezado={<EncabezadoApp titulo="Rifa" onAtras={volver(router)} />}><Aviso titulo="Solo el organizador crea rifas" mensaje="Pídele al organizador que te asigne números para vender." icono="lock-closed-outline" accion="Volver" onAccion={volver(router)} /></Pantalla>;
 
   return (
     <Pantalla
