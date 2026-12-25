@@ -71,5 +71,6 @@ la grilla suave y el botón de opciones de cada vendedor abre su menú sin anida
 | En Vendedores el nombre se cortaba («Diego Fl…») por la insignia de acceso | Medio | La insignia pasa bajo el monto; el detalle usa dos líneas |
 | Montos «por rendir» en rojo oscuro poco legibles en modo oscuro | Medio | Clases `dark:` con rojo y verde claros |
 | «46 participan» se cortaba en el acceso al sorteo | Bajo | Texto corto «46 en juego» |
+| Volver tras guardar o borrar una rifa fallaba si la pantalla se abrió directo | Medio | `volver(router)` con ruta de respaldo |
 
 Acción real comprobada: venta y cobro del N.º 008 con comprobante generado. Sin errores de consola.
