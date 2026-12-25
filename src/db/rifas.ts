@@ -214,3 +214,15 @@ export async function duplicarRifa(db: SQLiteDatabase, organizadorId: number, id
     horasReserva: r.horas_reserva,
   });
 }
+
+/**
+ * ¿Puede este usuario abrir la rifa? El organizador, solo las suyas; el vendedor, solo aquellas en las que
+ * tiene números a su cargo. Evita que se abra por URL lo que no es tuyo.
+ */
+export async function puedeVerRifa(db: SQLiteDatabase, usuario: { id: number; rol: string } | null | undefined, rifaId: number): Promise<boolean> {
+  if (!usuario) return false;
+  const fila = usuario.rol === 'organizador'
+    ? await db.getFirstAsync('SELECT 1 FROM rifas WHERE id = ? AND organizador_id = ?', rifaId, usuario.id)
+    : await db.getFirstAsync('SELECT 1 FROM numeros n JOIN vendedores v ON v.id = n.vendedor_id WHERE n.rifa_id = ? AND v.usuario_id = ? LIMIT 1', rifaId, usuario.id);
+  return !!fila;
+}

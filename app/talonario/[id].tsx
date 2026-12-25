@@ -9,7 +9,7 @@ import { HojaAsignar } from '../../src/components/rifa/HojaAsignar';
 import { Text } from '../../src/components/Texto';
 import { Aparece, Aviso, BotonDegradado, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, useDialogos } from '../../src/components/ui';
 import { useCarga, volver } from '../../src/components/useCarga';
-import { resumenRifa, type NumeroTalonario } from '../../src/db/rifas';
+import { puedeVerRifa, resumenRifa, type NumeroTalonario } from '../../src/db/rifas';
 import { fichasDeUsuario, listarVendedores } from '../../src/db/vendedores';
 import { liberarVencidas } from '../../src/db/ventas';
 import { sinTildes } from '../../src/lib/historial';
@@ -37,6 +37,7 @@ export default function Talonario() {
   const [asignar, setAsignar] = useState(params.asignar === '1');
   const { datos, error, recargar, refrescar, refrescando } = useCarga(async () => {
     await liberarVencidas(db);
+    if (!(await puedeVerRifa(db, usuario, id))) return null;
     const r = await resumenRifa(db, id);
     if (!r || !usuario) return null;
     const mias = organizador ? [] : (await fichasDeUsuario(db, usuario.id)).map((f) => f.id);

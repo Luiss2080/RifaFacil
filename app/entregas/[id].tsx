@@ -8,7 +8,7 @@ import { Progreso } from '../../src/components/rifa/piezas';
 import { Text } from '../../src/components/Texto';
 import { Aparece, Aviso, Buscador, Cargando, Chips, Contador, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, useDialogos } from '../../src/components/ui';
 import { useCarga, volver } from '../../src/components/useCarga';
-import { resumenRifa, type NumeroTalonario } from '../../src/db/rifas';
+import { puedeVerRifa, resumenRifa, type NumeroTalonario } from '../../src/db/rifas';
 import { deshacerEntrega, entregar } from '../../src/db/ventas';
 import { formatearMonto } from '../../src/lib/format';
 import { sinTildes } from '../../src/lib/historial';
@@ -28,7 +28,7 @@ export default function Entregas() {
   const id = Number(useLocalSearchParams<{ id: string }>().id);
   const [filtro, setFiltro] = useState<Filtro>('pendientes');
   const [busqueda, setBusqueda] = useState('');
-  const { datos, error, recargar, refrescar, refrescando } = useCarga(async () => (await resumenRifa(db, id)) ?? null);
+  const { datos, error, recargar, refrescar, refrescando } = useCarga(async () => ((await puedeVerRifa(db, usuario, id)) ? await resumenRifa(db, id) : null));
   const organizador = usuario?.rol === 'organizador';
 
   const vendidos = useMemo(() => (datos?.numeros ?? []).filter((n) => n.efectivo !== 'libre'), [datos]);

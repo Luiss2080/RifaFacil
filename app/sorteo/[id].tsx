@@ -9,7 +9,7 @@ import { ResultadoSorteo } from '../../src/components/rifa/ResultadoSorteo';
 import { Text } from '../../src/components/Texto';
 import { Aparece, Aviso, BotonDegradado, Cargando, EncabezadoApp, Hoja, Insignia, Pantalla, RuletaSorteo, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { useCarga, volver } from '../../src/components/useCarga';
-import { obtenerRifa } from '../../src/db/rifas';
+import { obtenerRifa, puedeVerRifa } from '../../src/db/rifas';
 import { anularSorteo, comprobanteSorteo, participantesSorteo, sortear, sorteosDe, verificarSorteo, type Sorteo } from '../../src/db/sorteos';
 import { abrirWhatsapp } from '../../src/lib/compartir';
 import { fechaMedia } from '../../src/lib/fechas';
@@ -37,6 +37,7 @@ export default function SorteoRifa() {
   const [anular, setAnular] = useState(false);
   const [sorteando, setSorteando] = useState(false);
   const { datos, error, recargar } = useCarga(async () => {
+    if (!(await puedeVerRifa(db, usuario, id))) return null;
     const rifa = await obtenerRifa(db, id);
     if (!rifa) return null;
     const historial = await sorteosDe(db, id);
