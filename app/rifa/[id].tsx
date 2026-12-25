@@ -126,7 +126,7 @@ export default function DetalleRifa() {
           <Aparece indice={1} className="flex-row gap-[12px]">
             <AccesoRapido icono="grid" titulo="Talonario" detalle={`${r.libres} libres`} onPress={() => router.push(`/talonario/${id}`)} />
             <AccesoRapido icono="cash" titulo="Cobrar" detalle={`${r.reservados} reservados`} onPress={() => router.push(`/cobros?rifa=${id}`)} />
-            {pollada ? <AccesoRapido icono="restaurant" titulo="Entregas" detalle={`${r.entregadas} de ${vendidos}`} onPress={() => router.push(`/entregas/${id}`)} /> : <AccesoRapido icono="trophy" titulo="Sorteo" detalle={r.sorteada ? 'ver resultado' : `${r.pagados} participan`} onPress={() => router.push(`/sorteo/${id}`)} />}
+            {pollada ? <AccesoRapido icono="restaurant" titulo="Entregas" detalle={`${r.entregadas} de ${vendidos}`} onPress={() => router.push(`/entregas/${id}`)} /> : <AccesoRapido icono="trophy" titulo="Sorteo" detalle={r.sorteada ? 'ver resultado' : `${r.pagados} en juego`} onPress={() => router.push(`/sorteo/${id}`)} />}
           </Aparece>
 
           <Rejilla gap={espacios.l}>
