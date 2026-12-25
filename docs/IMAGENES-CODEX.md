@@ -7,10 +7,11 @@
 >
 > Modelo seguido: `CuentaClara/docs/IMAGENES-CODEX.md` y `PasanakuYa/docs/IMAGENES-CODEX.md`.
 
-> **Estado (24/12/2026): todas las imágenes de `assets/images/` son PROVISIONALES.** Codex se quedó sin cupo
-> hasta el 26/12; se generaron con `scripts/imagenes-provisionales.js` (Node, sin dependencias): degradados
-> frambuesa y figuras vectoriales (boletos, grilla, trofeo, plato, recibo), sin texto, con las mismas rutas y
-> medidas finales. Cuando haya cupo, genera cada prompt de abajo y reemplaza el archivo con el mismo nombre
+> **Estado (25/12/2026): definitivas, dibujadas.** Codex no tuvo disponible su herramienta de imágenes, así que las
+> 35 imágenes de `assets/images/` se dibujaron como ilustraciones vectoriales SVG planas con volumen (degradados,
+> sombras y brillos) en la paleta frambuesa y dorada, sin texto ni marcas, con transparencia real donde corresponde,
+> y se convirtieron a PNG en la misma ruta y medida. El favicon sale del ícono. Ninguna es de Codex; si más adelante
+> se quiere la versión 3D semirrealista, genera cada prompt de abajo y reemplaza el archivo con el mismo nombre
 > (commit «Imagen: <nombre>»). El código no cambia.
 
 ## Cómo usar este archivo
@@ -276,9 +277,9 @@ Ilustración plana con volumen suave, estilo vectorial moderno de app amable, so
 
 ## Lista de control antes del commit
 
-- [ ] Tamaño final exacto y peso menor a 500 KB.
-- [ ] Sin texto, letras, números ni marcas (revisar boletos, premios y banderines).
-- [ ] Sin rostros identificables.
-- [ ] Transparencia real donde se pidió (sin cuadros de ajedrez pintados ni fondo blanco).
-- [ ] Sin esquinas negras redondeadas en las imágenes opacas (si aparecen, rellenarlas con el color del borde).
-- [ ] La paleta es frambuesa con acentos dorados; el verde no domina.
+- [x] Tamaño final exacto y peso menor a 500 KB.
+- [x] Sin texto, letras, números ni marcas (revisar boletos, premios y banderines).
+- [x] Sin rostros identificables.
+- [x] Transparencia real donde se pidió (sin cuadros de ajedrez pintados ni fondo blanco).
+- [x] Sin esquinas negras redondeadas en las imágenes opacas (si aparecen, rellenarlas con el color del borde).
+- [x] La paleta es frambuesa con acentos dorados; el verde no domina.
