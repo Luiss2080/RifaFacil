@@ -61,7 +61,7 @@ export function avisosRifas(rifas: RifaParaAvisos[], hoy: string, diasAntes: num
       const d = diasEntre(hoy, r.fecha);
       const evento = r.tipo === 'pollada' ? 'La pollada' : 'El sorteo';
       if (d >= 0 && d <= diasAntes) {
-        lista.push({ clave: `sorteo:r${r.rifaId}:${r.fecha}`, tipo: 'sorteo', titulo: `${evento} «${r.nombre}» es ${d === 0 ? 'hoy' : d === 1 ? 'mañana' : `en ${d} días`}`, mensaje: `Fecha: ${fechaMedia(r.fecha)}. Revisa que los pagos estén al día.`, ruta: `/rifa/${r.rifaId}` });
+        lista.push({ clave: `sorteo:r${r.rifaId}:${r.fecha}`, tipo: 'sorteo', titulo: `${evento} «${r.nombre}» es ${d === 0 ? 'hoy' : d === 1 ? 'mañana' : `en ${d} días`}`, mensaje: `Fecha: ${fechaMedia(r.fecha)}. Revisa que los pagos estén al día.`, ruta: rol === 'vendedor' ? `/talonario/${r.rifaId}` : `/rifa/${r.rifaId}` });
       } else if (d < 0 && r.tipo !== 'pollada' && rol === 'organizador') {
         lista.push({ clave: `sorteo_pendiente:r${r.rifaId}:${r.fecha}`, tipo: 'sorteo', titulo: `Falta sortear «${r.nombre}»`, mensaje: `La fecha del sorteo era el ${fechaMedia(r.fecha)} y todavía no hay ganador registrado.`, ruta: `/sorteo/${r.rifaId}` });
       }
