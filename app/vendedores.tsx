@@ -9,7 +9,7 @@ import { HojaAcceso, HojaVendedor, type FormVendedor } from '../src/components/r
 import { Avatar, Progreso } from '../src/components/rifa/piezas';
 import { Text } from '../src/components/Texto';
 import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, useDialogos } from '../src/components/ui';
-import { useCarga } from '../src/components/useCarga';
+import { useCarga, volver } from '../src/components/useCarga';
 import { borrarVendedor, cambiarAcceso, crearAcceso, guardarVendedor, resumenVendedores, type Vendedor } from '../src/db/vendedores';
 import { formatearMonto } from '../src/lib/format';
 import { sinTildes } from '../src/lib/historial';
@@ -59,6 +59,9 @@ export default function Vendedores() {
       },
     ]);
   }
+
+  // El equipo de vendedores es del organizador: el vendedor que llega por URL ve un aviso.
+  if (usuario?.rol !== 'organizador') return <Pantalla encabezado={<EncabezadoApp titulo="Vendedores" onAtras={volver(router)} />}><Aviso titulo="Solo el organizador maneja el equipo" mensaje="Tus números y lo que debes rendir están en Mi liquidación." icono="lock-closed-outline" accion="Ir a mi liquidación" onAccion={() => router.replace('/liquidacion')} /></Pantalla>;
 
   return (
     <Pantalla
