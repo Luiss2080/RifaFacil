@@ -13,7 +13,7 @@ const fechaHora = (iso: string) => new Date(iso).toLocaleString('es-BO', { day: 
 /** Tarjeta del ganador con el registro del sorteo: número, fecha, participantes y huella. */
 export function ResultadoSorteo({ s, etiqueta, premio, verificado }: { s: Sorteo; etiqueta: string; premio: string; verificado: boolean | null }) {
   return (
-    <Hoja relleno={espacios.xl} curva className="gap-[8px]">
+    <Hoja relleno={espacios.xl} className="gap-[8px]">
       <View className="items-center gap-[8px]">
         <View className="w-[96px] h-[96px] rounded-[28px] bg-dorado items-center justify-center shadow-hoja">
           <Ionicons name="trophy" size={30} color="#4C0519" />
