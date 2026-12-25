@@ -54,3 +54,22 @@ Fecha: 24/12/2026. Revisión del código, pasada visual en web (teléfono 412×9
 | BRIEF4 · Términos, acerca de, bienvenida de 3 pasos | Hecho | `app/legal.tsx`, `app/bienvenida.tsx` |
 | BRIEF · Login con accesos de prueba y redes | Hecho | `app/login.tsx`, `src/components/Redes.tsx` |
 | BRIEF · Responsive teléfono y tablet | Hecho | `Rejilla`, `useWindowDimensions` en `responsive.tsx` |
+
+## Revisión final BRIEF7
+
+Revisión en pantalla contra CrucePass (celular 412×915 y tablet 820×1180, claro y oscuro) con Rosa (organizadora)
+y Diego (vendedor). Se comprobaron en pantalla las últimas correcciones: la dona del talonario tiene una sola
+leyenda, la tarjeta del ganador ya no lleva la curva decorativa sobre el registro, la cabecera de Inicio se ve con
+la grilla suave y el botón de opciones de cada vendedor abre su menú sin anidar botones.
+
+| Hallazgo | Nivel | Arreglo |
+|---|---|---|
+| El vendedor podía abrir por URL el talonario, el sorteo y las entregas de rifas donde no tiene números | Alto | `puedeVerRifa` en talonario, sorteo y entregas: muestra «Esta rifa ya no existe» |
+| El formulario de rifa no comprobaba el dueño al editar por URL ni el rol al crear | Alto | Solo el organizador dueño edita; el vendedor ve un aviso |
+| La lista de vendedores no comprobaba el rol | Medio | Aviso con acceso a «Mi liquidación» para el vendedor |
+| El aviso «El sorteo es mañana» llevaba al vendedor al detalle de la rifa, que ya no puede abrir | Medio | Lo lleva a su talonario |
+| En Vendedores el nombre se cortaba («Diego Fl…») por la insignia de acceso | Medio | La insignia pasa bajo el monto; el detalle usa dos líneas |
+| Montos «por rendir» en rojo oscuro poco legibles en modo oscuro | Medio | Clases `dark:` con rojo y verde claros |
+| «46 participan» se cortaba en el acceso al sorteo | Bajo | Texto corto «46 en juego» |
+
+Acción real comprobada: venta y cobro del N.º 008 con comprobante generado. Sin errores de consola.
