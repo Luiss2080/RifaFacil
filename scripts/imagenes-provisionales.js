@@ -130,7 +130,7 @@ function logo(L, cx, cy, s, fondo) {
   boleto(L, 1120, 520, 520, 280, C.marca, C.crema); boleto(L, 1300, 330, 420, 230, C.dorado, C.crema, 0.95); poligono(L, estrella(1440, 640, 60), C.dorado); confeti(L, 7, 26, 2.4); guardar('cabeceras/cabecera-login.png', L); }
 { const L = lienzo(1536, 466); degradado(L, C.crema, C.claro, C.claro); for (let i = 0; i < 9; i++) boleto(L, 120 + i * 170, 330 + (i % 2) * 40, 150, 84, i % 3 ? C.primario : C.dorado, C.crema, 0.55); confeti(L, 3, 20, 2); guardar('cabeceras/pie-login.png', L); }
 { const L = lienzo(1536, 685); degradado(L, C.profundo, C.marca, C.primario); circulo(L, 1300, 120, 360, C.blanco, 0.08); circulo(L, 200, 640, 300, C.blanco, 0.06);
-  grilla(L, 950, 170, 8, 4, 62, 14, 'pplrlpplrrlplpllprplpprl'); boleto(L, 420, 380, 360, 190, C.blanco, C.marca, 0.18); confeti(L, 11, 24, 2.2); guardar('cabeceras/cabecera-inicio.png', L); }
+  for (let fi = 0; fi < 4; fi++) for (let co = 0; co < 6; co++) rect(L, 1100 + co * 70, 330 + fi * 70, 56, 56, 15, (fi * 6 + co) % 5 === 1 ? C.dorado : C.blanco, (fi * 6 + co) % 5 === 1 ? 0.55 : 0.14); boleto(L, 420, 380, 360, 190, C.blanco, C.marca, 0.18); confeti(L, 11, 24, 2.2); guardar('cabeceras/cabecera-inicio.png', L); }
 { const L = lienzo(1000, 400); pintar(L, [0, 0, 1000, 400], (x, y) => Math.hypot(x - 1000, y) - 330, C.claro, 0.5); pintar(L, [0, 0, 1000, 400], (x, y) => Math.abs(Math.hypot(x - 1000, y) - 400) - 10, C.primario, 0.25); for (let i = 0; i < 6; i++) circulo(L, 760 + i * 40, 360 - i * 50, 6, C.dorado, 0.7); guardar('decor/card-curve.png', L); }
 
 // ---------- Ilustraciones 800x500 ----------
