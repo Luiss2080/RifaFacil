@@ -5,7 +5,6 @@ import { RefreshControl, View } from 'react-native';
 import { useSesion } from '../../src/auth';
 import { Avatar, DatoChip, ImagenCategoria, Progreso } from '../../src/components/rifa/piezas';
 import { estadoRifa } from '../../src/components/rifa/TarjetaRifa';
-import { Leyenda } from '../../src/components/rifa/Grilla';
 import { Text } from '../../src/components/Texto';
 import { AccesoRapido, Aparece, Aviso, BotonRedondo, Cargando, Contador, EncabezadoApp, FilaDato, GraficoDona, Hoja, Insignia, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { useCarga, volver } from '../../src/components/useCarga';
@@ -134,7 +133,6 @@ export default function DetalleRifa() {
               <TituloSeccion titulo="Estado del talonario" />
               <Hoja relleno={espacios.l} className="gap-[12px]">
                 <GraficoDona porciones={porcionesTalonario(r)} centro={`${r.porcentaje}%`} subCentro="vendido" />
-                <Leyenda conteo={{ libre: r.libres, reservado: r.reservados, pagado: r.pagados }} />
               </Hoja>
             </Aparece>
             <Aparece indice={3} className="gap-[12px]">
