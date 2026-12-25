@@ -12,7 +12,7 @@ import { Aparece, Hoja, IconoMarca, Pulsa, Separador, TituloSeccion } from '../u
 import { usePaleta } from '../vista';
 
 /** Las próximas fechas de sorteo o pollada con el avance de ventas de cada una. */
-export function ProximosEventos({ rifas, titulo = 'Próximas fechas' }: { rifas: ResumenRifa[]; titulo?: string }) {
+export function ProximosEventos({ rifas, titulo = 'Próximas fechas', vendedor = false }: { rifas: ResumenRifa[]; titulo?: string; vendedor?: boolean }) {
   const pal = usePaleta();
   const hoy = hoyISO();
   const lista = rifas.filter((r) => r.fecha_sorteo).sort((a, b) => a.fecha_sorteo!.localeCompare(b.fecha_sorteo!)).slice(0, 3);
@@ -28,7 +28,7 @@ export function ProximosEventos({ rifas, titulo = 'Próximas fechas' }: { rifas:
           return (
             <View key={r.id}>
               {i > 0 ? <Separador /> : null}
-              <Pulsa onPress={() => router.push(r.tipo === 'pollada' ? `/entregas/${r.id}` : `/rifa/${r.id}`)} accessibilityLabel={`${r.nombre}, ${fechaMedia(r.fecha_sorteo!)}, ${vendidos} de ${total} vendidos`} className="flex-row items-center gap-[12px] py-[8px] min-h-[64px]">
+              <Pulsa onPress={() => router.push(r.tipo === 'pollada' ? `/entregas/${r.id}` : vendedor ? `/talonario/${r.id}` : `/rifa/${r.id}`)} accessibilityLabel={`${r.nombre}, ${fechaMedia(r.fecha_sorteo!)}, ${vendidos} de ${total} vendidos`} className="flex-row items-center gap-[12px] py-[8px] min-h-[64px]">
                 <IconoMarca icono={r.tipo === 'pollada' ? 'restaurant' : 'trophy'} tamano={44} variante={atrasada ? 'oscuro' : 'marca'} />
                 <View className="flex-1 gap-[4px]">
                   <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>

@@ -66,7 +66,7 @@ export function InicioVendedor({ usuarioId, encabezado }: PropsInicio) {
             <AccesoRapido icono="time" titulo="Historial" detalle="mis ventas" onPress={() => router.push('/historial')} />
           </Aparece>
 
-          <ProximosEventos rifas={activas} />
+          <ProximosEventos rifas={activas} vendedor />
 
           <Aparece indice={3} className="gap-[12px]">
             <TituloSeccion titulo="Donde vendes" subtitulo="Lo recaudado cuenta solo tus números" />

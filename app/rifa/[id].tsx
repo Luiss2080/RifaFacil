@@ -26,7 +26,8 @@ export default function DetalleRifa() {
   const id = Number(useLocalSearchParams<{ id: string }>().id);
   const { datos, error, recargar, refrescar, refrescando } = useCarga(async () => {
     const r = await resumenRifa(db, id);
-    if (!r) return null;
+    // Solo el organizador ve el detalle completo; el vendedor usa el talonario.
+    if (!r || r.rifa.organizador_id !== usuario?.id) return null;
     const rendiciones = await db.getAllAsync<{ vendedor_id: number; monto: number }>('SELECT vendedor_id, SUM(monto) AS monto FROM rendiciones WHERE rifa_id = ? GROUP BY vendedor_id', id);
     return { ...r, rendiciones, sorteo: await sorteoVigente(db, id) };
   });

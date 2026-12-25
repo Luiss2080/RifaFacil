@@ -37,6 +37,9 @@ export default function DetalleNumero() {
   const { datos, error, recargar } = useCarga(async () => {
     const n = await numeroPorId(db, id);
     if (!n) return null;
+    // El vendedor solo abre los números a su cargo (el organizador, los de sus rifas).
+    const permiso = usuario?.rol === 'organizador' ? 'SELECT 1 FROM rifas WHERE id = ? AND organizador_id = ?' : 'SELECT 1 FROM vendedores WHERE id = ? AND usuario_id = ?';
+    if (!(await db.getFirstAsync(permiso, usuario?.rol === 'organizador' ? n.rifa_id : n.vendedor_id ?? 0, usuario?.id ?? 0))) return null;
     const rifa = await obtenerRifa(db, n.rifa_id);
     const sorteada = !!(await db.getFirstAsync('SELECT 1 FROM sorteos WHERE rifa_id = ? AND anulado_en IS NULL', n.rifa_id));
     return { n, rifa: rifa!, pagos: await pagosDe(db, id), sorteada };
