@@ -87,14 +87,14 @@ export default function Vendedores() {
                   <Pulsa onPress={() => router.push(`/vendedor/${v.id}`)} onLongPress={() => menu(v)} accessibilityLabel={`${v.nombre}, vendió ${v.total.vendidos} de ${v.total.asignados}, por rendir ${formatearMonto(v.total.porRendir)}`} accessibilityHint="Mantén presionado para más opciones" className="flex-1 flex-row items-center gap-[12px] py-[8px] min-h-[64px]">
                     <Avatar nombre={v.nombre} />
                     <View className="flex-1 gap-[4px]">
-                      <View className="flex-row items-center gap-[6px]">
-                        <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta shrink" numberOfLines={1}>{v.nombre}</Text>
-                        {v.usuario_id ? <Insignia texto={v.activo ? 'Con acceso' : 'Sin acceso'} tono={v.activo ? 'exito' : 'neutro'} /> : null}
-                      </View>
-                      <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>Vendió {v.total.vendidos} de {v.total.asignados} · cobró {formatearMonto(v.total.cobrado)}</Text>
+                      <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>{v.nombre}</Text>
+                      <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={2}>Vendió {v.total.vendidos} de {v.total.asignados} · cobró {formatearMonto(v.total.cobrado)}</Text>
                       <Progreso valor={v.total.asignados ? v.total.vendidos / v.total.asignados : 0} alto={6} />
                     </View>
-                    <Text className="text-[15px] font-extra" style={{ color: v.total.porRendir > 0 ? colores.peligro : colores.exito }}>{formatearMonto(v.total.porRendir)}</Text>
+                    <View className="items-end gap-[4px]">
+                      <Text className="text-[15px] font-extra" style={{ color: v.total.porRendir > 0 ? colores.peligro : colores.exito }}>{formatearMonto(v.total.porRendir)}</Text>
+                      {v.usuario_id ? <Insignia texto={v.activo ? 'Con acceso' : 'Sin acceso'} tono={v.activo ? 'exito' : 'neutro'} /> : null}
+                    </View>
                   </Pulsa>
                   <Pulsa onPress={() => menu(v)} accessibilityLabel={`Opciones de ${v.nombre}`} className="w-[44px] h-[44px] rounded-pildora items-center justify-center">
                     <Ionicons name="ellipsis-vertical" size={20} color="#64748B" />
