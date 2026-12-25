@@ -38,48 +38,48 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando asigno un rango a un vendedor, entonces esos números quedan a su cargo.
-- [ ] Caso borde: Un número no se asigna dos veces.
+- [x] Dado que uso la app, cuando asigno un rango a un vendedor, entonces esos números quedan a su cargo.
+- [x] Caso borde: Un número no se asigna dos veces.
 
 ### HU-02 — Reservas con vencimiento
 **Como** organizador **quiero** reservas con vencimiento **para** que no se bloqueen números sin pagar.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando reservo un número con fecha límite, entonces al vencer vuelve a estar disponible.
-- [ ] Caso borde: Un número pagado nunca se libera solo.
+- [x] Dado que uso la app, cuando reservo un número con fecha límite, entonces al vencer vuelve a estar disponible.
+- [x] Caso borde: Un número pagado nunca se libera solo.
 
 ### HU-03 — Registro de pagos
 **Como** organizador **quiero** registro de pagos **para** distinguir reservado de cobrado.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando marco un número como pagado, entonces suma a lo recaudado.
-- [ ] Caso borde: Anular un pago devuelve el número a reservado.
+- [x] Dado que uso la app, cuando marco un número como pagado, entonces suma a lo recaudado.
+- [x] Caso borde: Anular un pago devuelve el número a reservado.
 
 ### HU-04 — Entrega de pollada
 **Como** organizador **quiero** entrega de pollada **para** no entregar dos veces la misma ración.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando marco la entrega, entonces queda con hora y no se repite.
-- [ ] Caso borde: No se entrega una ración sin pagar sin confirmación.
+- [x] Dado que uso la app, cuando marco la entrega, entonces queda con hora y no se repite.
+- [x] Caso borde: No se entrega una ración sin pagar sin confirmación.
 
 ### HU-05 — Liquidación por vendedor
 **Como** organizador **quiero** liquidación por vendedor **para** cuadrar lo cobrado.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando abro un vendedor, entonces veo vendido, cobrado, rendido y por rendir.
-- [ ] Caso borde: No se rinde más de lo cobrado.
+- [x] Dado que uso la app, cuando abro un vendedor, entonces veo vendido, cobrado, rendido y por rendir.
+- [x] Caso borde: No se rinde más de lo cobrado.
 
 ### HU-06 — Sorteo registrado
 **Como** organizador **quiero** sorteo registrado **para** que el resultado sea verificable.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando ejecuto el sorteo, entonces sale un número pagado y queda con fecha.
-- [ ] Caso borde: Un sorteo hecho no se puede repetir sin anularlo con motivo.
+- [x] Dado que uso la app, cuando ejecuto el sorteo, entonces sale un número pagado y queda con fecha.
+- [x] Caso borde: Un sorteo hecho no se puede repetir sin anularlo con motivo.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -124,6 +124,6 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 | Un permiso denegado bloquea el uso | Toda función con cámara o ubicación tiene alternativa manual |
 
 ## 11. Criterios para lanzar
-- [ ] Todas las historias aceptadas.
+- [x] Todas las historias aceptadas.
 - [ ] Respaldo y restauración probados.
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.

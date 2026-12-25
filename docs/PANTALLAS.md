@@ -64,7 +64,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Un número no se asigna dos veces.» |
 
 ### HU-02 Reservas con vencimiento — `app/reservas-vencimiento.tsx`
@@ -92,7 +92,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Un número pagado nunca se libera solo.» |
 
 ### HU-03 Registro de pagos — `app/registro-pagos.tsx`
@@ -120,7 +120,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Anular un pago devuelve el número a reservado.» |
 
 ### HU-04 Entrega de pollada — `app/entrega-pollada.tsx`
@@ -148,7 +148,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «No se entrega una ración sin pagar sin confirmación.» |
 
 ### HU-05 Liquidación por vendedor — `app/liquidacion-vendedor.tsx`
@@ -176,7 +176,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «No se rinde más de lo cobrado.» |
 
 ### HU-06 Sorteo registrado — `app/sorteo-registrado.tsx`
@@ -204,6 +204,6 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Un sorteo hecho no se puede repetir sin anularlo con motivo.» |
 

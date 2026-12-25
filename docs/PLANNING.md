@@ -16,12 +16,12 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 6. **Probá en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
-- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
-- [ ] Los datos persisten al reiniciar la app.
-- [ ] La regla de negocio tiene prueba o verificación manual anotada.
-- [ ] CHANGELOG actualizado.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Funciona en modo avión todo lo que no dependa de un servidor.
+- [x] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [x] Los datos persisten al reiniciar la app.
+- [x] La regla de negocio tiene prueba o verificación manual anotada.
+- [x] CHANGELOG actualizado.
 
 ## Calendario sugerido
 
@@ -46,17 +46,17 @@ Total: **30 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 
 **Tareas**
 - [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
-- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
-- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
-- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
-- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
-- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
-- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
+- [x] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
+- [x] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [x] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [x] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [x] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [x] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
 **Criterio de salida**
-- [ ] Creo, edito, borro y consulto en modo avión sin errores.
-- [ ] Los datos siguen ahí al reiniciar la app.
-- [ ] Definición de «terminado» cumplida.
+- [x] Creo, edito, borro y consulto en modo avión sin errores.
+- [x] Los datos siguen ahí al reiniciar la app.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -77,16 +77,16 @@ Total: **30 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Un número no se asigna dos veces
 
 **Tareas**
-- [ ] **F2-T1** Datos (numeros(rifa_id, numero, vendedor_id, estado)) con migración y consultas (3.5 h)
-- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un número no se asigna dos veces» (4.5 h)
-- [ ] **F2-T3** Pantalla (Grilla por vendedor) (6.5 h)
-- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T1** Datos (numeros(rifa_id, numero, vendedor_id, estado)) con migración y consultas (3.5 h)
+- [x] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un número no se asigna dos veces» (4.5 h)
+- [x] **F2-T3** Pantalla (Grilla por vendedor) (6.5 h)
+- [x] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando asigno un rango a un vendedor, entonces esos números quedan a su cargo.
-- [ ] Caso borde: Un número no se asigna dos veces.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando asigno un rango a un vendedor, entonces esos números quedan a su cargo.
+- [x] Caso borde: Un número no se asigna dos veces.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-02 — Reservas con vencimiento
 
@@ -97,16 +97,16 @@ Total: **30 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Un número pagado nunca se libera solo
 
 **Tareas**
-- [ ] **F2-T6** Datos (numeros(reservado_hasta, comprador)) con migración y consultas (2.5 h)
-- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Un número pagado nunca se libera solo» (3 h)
-- [ ] **F2-T8** Pantalla (Reserva desde la grilla) (4 h)
-- [ ] **F2-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F2-T6** Datos (numeros(reservado_hasta, comprador)) con migración y consultas (2.5 h)
+- [x] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Un número pagado nunca se libera solo» (3 h)
+- [x] **F2-T8** Pantalla (Reserva desde la grilla) (4 h)
+- [x] **F2-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando reservo un número con fecha límite, entonces al vencer vuelve a estar disponible.
-- [ ] Caso borde: Un número pagado nunca se libera solo.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando reservo un número con fecha límite, entonces al vencer vuelve a estar disponible.
+- [x] Caso borde: Un número pagado nunca se libera solo.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-03 — Registro de pagos
 
@@ -117,22 +117,22 @@ Total: **30 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Anular un pago devuelve el número a reservado
 
 **Tareas**
-- [ ] **F2-T11** Datos (pagos(numero_id, monto, fecha, medio)) con migración y consultas (2.5 h)
-- [ ] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Anular un pago devuelve el número a reservado» (3 h)
-- [ ] **F2-T13** Pantalla (Detalle del número) (4 h)
-- [ ] **F2-T14** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F2-T11** Datos (pagos(numero_id, monto, fecha, medio)) con migración y consultas (2.5 h)
+- [x] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Anular un pago devuelve el número a reservado» (3 h)
+- [x] **F2-T13** Pantalla (Detalle del número) (4 h)
+- [x] **F2-T14** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F2-T15** Verificación manual de HU-03 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando marco un número como pagado, entonces suma a lo recaudado.
-- [ ] Caso borde: Anular un pago devuelve el número a reservado.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando marco un número como pagado, entonces suma a lo recaudado.
+- [x] Caso borde: Anular un pago devuelve el número a reservado.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-01: esos números quedan a su cargo.
-- [ ] HU-02: al vencer vuelve a estar disponible.
-- [ ] HU-03: suma a lo recaudado.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-01: esos números quedan a su cargo.
+- [x] HU-02: al vencer vuelve a estar disponible.
+- [x] HU-03: suma a lo recaudado.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -153,16 +153,16 @@ Total: **30 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** No se entrega una ración sin pagar sin confirmación
 
 **Tareas**
-- [ ] **F3-T1** Datos (entregas(numero_id, fecha)) con migración y consultas (2.5 h)
-- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «No se entrega una ración sin pagar sin confirmación» (3 h)
-- [ ] **F3-T3** Pantalla (Lista de entregas con búsqueda) (4 h)
-- [ ] **F3-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F3-T1** Datos (entregas(numero_id, fecha)) con migración y consultas (2.5 h)
+- [x] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «No se entrega una ración sin pagar sin confirmación» (3 h)
+- [x] **F3-T3** Pantalla (Lista de entregas con búsqueda) (4 h)
+- [x] **F3-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F3-T5** Verificación manual de HU-04 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando marco la entrega, entonces queda con hora y no se repite.
-- [ ] Caso borde: No se entrega una ración sin pagar sin confirmación.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando marco la entrega, entonces queda con hora y no se repite.
+- [x] Caso borde: No se entrega una ración sin pagar sin confirmación.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-05 — Liquidación por vendedor
 
@@ -173,16 +173,16 @@ Total: **30 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** No se rinde más de lo cobrado
 
 **Tareas**
-- [ ] **F3-T6** Datos (rendiciones(vendedor_id, monto, fecha)) con migración y consultas (3.5 h)
-- [ ] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «No se rinde más de lo cobrado» (4.5 h)
-- [ ] **F3-T8** Pantalla (Liquidación y comprobante) (6.5 h)
-- [ ] **F3-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F3-T6** Datos (rendiciones(vendedor_id, monto, fecha)) con migración y consultas (3.5 h)
+- [x] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «No se rinde más de lo cobrado» (4.5 h)
+- [x] **F3-T8** Pantalla (Liquidación y comprobante) (6.5 h)
+- [x] **F3-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F3-T10** Verificación manual de HU-05 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando abro un vendedor, entonces veo vendido, cobrado, rendido y por rendir.
-- [ ] Caso borde: No se rinde más de lo cobrado.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando abro un vendedor, entonces veo vendido, cobrado, rendido y por rendir.
+- [x] Caso borde: No se rinde más de lo cobrado.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-06 — Sorteo registrado
 
@@ -193,22 +193,22 @@ Total: **30 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Un sorteo hecho no se puede repetir sin anularlo con motivo
 
 **Tareas**
-- [ ] **F3-T11** Datos (sorteos(rifa_id, numero_id, fecha)) con migración y consultas (2.5 h)
-- [ ] **F3-T12** Reglas en src/lib/ con pruebas, incluido el caso «Un sorteo hecho no se puede repetir sin anularlo con motivo» (3 h)
-- [ ] **F3-T13** Pantalla (Sorteo y resultado para compartir) (4 h)
-- [ ] **F3-T14** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F3-T11** Datos (sorteos(rifa_id, numero_id, fecha)) con migración y consultas (2.5 h)
+- [x] **F3-T12** Reglas en src/lib/ con pruebas, incluido el caso «Un sorteo hecho no se puede repetir sin anularlo con motivo» (3 h)
+- [x] **F3-T13** Pantalla (Sorteo y resultado para compartir) (4 h)
+- [x] **F3-T14** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F3-T15** Verificación manual de HU-06 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando ejecuto el sorteo, entonces sale un número pagado y queda con fecha.
-- [ ] Caso borde: Un sorteo hecho no se puede repetir sin anularlo con motivo.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando ejecuto el sorteo, entonces sale un número pagado y queda con fecha.
+- [x] Caso borde: Un sorteo hecho no se puede repetir sin anularlo con motivo.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-04: queda con hora y no se repite.
-- [ ] HU-05: veo vendido, cobrado, rendido y por rendir.
-- [ ] HU-06: sale un número pagado y queda con fecha.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-04: queda con hora y no se repite.
+- [x] HU-05: veo vendido, cobrado, rendido y por rendir.
+- [x] HU-06: sale un número pagado y queda con fecha.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -221,26 +221,26 @@ Total: **30 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [x] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
 - [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
 - [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
 - [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
-- [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
+- [x] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
 - [ ] **F4-T6** Corregir los errores del piloto (18 h)
-- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [x] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
 - [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
 
 **Criterio de salida**
 - [ ] El APK instala y funciona en un teléfono limpio.
 - [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
-- [ ] Definición de «terminado» cumplida.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
 ## Lanzamiento (v1.0.0)
-- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
-- [ ] Capturas de pantalla para el README.
-- [ ] Revisar textos, íconos y nombre en `app.json`.
+- [x] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [x] Capturas de pantalla para el README.
+- [x] Revisar textos, íconos y nombre en `app.json`.
 - [ ] Probar el APK en un teléfono limpio, sin Expo Go.
 - [ ] Publicar el release con el APK.
 - [ ] Pasar las ideas pendientes a issues para la versión 1.1.

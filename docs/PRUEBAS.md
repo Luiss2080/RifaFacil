@@ -114,7 +114,7 @@ Las pruebas unitarias actuales cubren la validación de formularios. Cada regla 
 ## Lista antes de publicar
 - [ ] Todos los casos en verde en un teléfono Android real.
 - [ ] Respaldo y restauración probados.
-- [ ] Textos revisados.
+- [x] Textos revisados.
 
 ## Registro de ejecución
 | Fecha | Versión | Teléfono | Casos fallidos | Notas |
