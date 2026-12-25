@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useMemo, useState } from 'react';
@@ -79,7 +80,8 @@ export default function Vendedores() {
               {lista.map((v, i) => (
                 <View key={v.id}>
                   {i > 0 ? <Separador /> : null}
-                  <Pulsa onPress={() => router.push(`/vendedor/${v.id}`)} onLongPress={() => menu(v)} accessibilityLabel={`${v.nombre}, vendió ${v.total.vendidos} de ${v.total.asignados}, por rendir ${formatearMonto(v.total.porRendir)}`} accessibilityHint="Mantén presionado para más opciones" className="flex-row items-center gap-[12px] py-[8px] min-h-[64px]">
+                  <View className="flex-row items-center gap-[4px]">
+                  <Pulsa onPress={() => router.push(`/vendedor/${v.id}`)} onLongPress={() => menu(v)} accessibilityLabel={`${v.nombre}, vendió ${v.total.vendidos} de ${v.total.asignados}, por rendir ${formatearMonto(v.total.porRendir)}`} accessibilityHint="Mantén presionado para más opciones" className="flex-1 flex-row items-center gap-[12px] py-[8px] min-h-[64px]">
                     <Avatar nombre={v.nombre} />
                     <View className="flex-1 gap-[4px]">
                       <View className="flex-row items-center gap-[6px]">
@@ -89,11 +91,12 @@ export default function Vendedores() {
                       <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>Vendió {v.total.vendidos} de {v.total.asignados} · cobró {formatearMonto(v.total.cobrado)}</Text>
                       <Progreso valor={v.total.asignados ? v.total.vendidos / v.total.asignados : 0} alto={6} />
                     </View>
-                    <View className="items-end gap-[4px]">
-                      <Text className="text-[15px] font-extra" style={{ color: v.total.porRendir > 0 ? colores.peligro : colores.exito }}>{formatearMonto(v.total.porRendir)}</Text>
-                      <BotonRedondo icono="ellipsis-horizontal" etiqueta={`Opciones de ${v.nombre}`} onPress={() => menu(v)} />
-                    </View>
+                    <Text className="text-[15px] font-extra" style={{ color: v.total.porRendir > 0 ? colores.peligro : colores.exito }}>{formatearMonto(v.total.porRendir)}</Text>
                   </Pulsa>
+                  <Pulsa onPress={() => menu(v)} accessibilityLabel={`Opciones de ${v.nombre}`} className="w-[44px] h-[44px] rounded-pildora items-center justify-center">
+                    <Ionicons name="ellipsis-vertical" size={20} color="#64748B" />
+                  </Pulsa>
+                  </View>
                 </View>
               ))}
             </Hoja>
