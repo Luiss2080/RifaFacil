@@ -164,7 +164,7 @@ export default function DetalleRifa() {
                       </View>
                       <View className="items-end">
                         <Text className="text-[12px] text-gris dark:text-noche-gris">Por rendir</Text>
-                        <Text className="text-[15px] font-extra" style={{ color: v.porRendir > 0 ? colores.peligro : colores.exito }}>{formatearMonto(v.porRendir)}</Text>
+                        <Text className={`text-[15px] font-extra ${v.porRendir > 0 ? 'text-peligro dark:text-[#F87171]' : 'text-exito dark:text-[#4ADE80]'}`}>{formatearMonto(v.porRendir)}</Text>
                       </View>
                     </Pulsa>
                   </View>

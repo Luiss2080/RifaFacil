@@ -92,7 +92,7 @@ export default function Vendedores() {
                       <Progreso valor={v.total.asignados ? v.total.vendidos / v.total.asignados : 0} alto={6} />
                     </View>
                     <View className="items-end gap-[4px]">
-                      <Text className="text-[15px] font-extra" style={{ color: v.total.porRendir > 0 ? colores.peligro : colores.exito }}>{formatearMonto(v.total.porRendir)}</Text>
+                      <Text className={`text-[15px] font-extra ${v.total.porRendir > 0 ? 'text-peligro dark:text-[#F87171]' : 'text-exito dark:text-[#4ADE80]'}`}>{formatearMonto(v.total.porRendir)}</Text>
                       {v.usuario_id ? <Insignia texto={v.activo ? 'Con acceso' : 'Sin acceso'} tono={v.activo ? 'exito' : 'neutro'} /> : null}
                     </View>
                   </Pulsa>
