@@ -65,7 +65,7 @@ export default function DetalleRifa() {
           try {
             await borrarRifa(db, usuario.id, id);
             toast({ texto: 'Rifa borrada', icono: 'trash' });
-            router.back();
+            volver(router)();
           } catch (e) {
             void avisar({ titulo: 'No se pudo borrar', mensaje: e instanceof Error ? e.message : undefined, tipo: 'error' });
           }

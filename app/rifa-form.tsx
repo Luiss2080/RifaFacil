@@ -48,7 +48,7 @@ export default function FormRifa() {
       const r = await obtenerRifa(db, editando);
       if (!r || r.organizador_id !== usuario?.id) {
         await avisar({ titulo: 'La rifa ya no existe', tipo: 'error' });
-        router.back();
+        volver(router)();
         return;
       }
       setTipo(r.tipo);
@@ -76,7 +76,7 @@ export default function FormRifa() {
       if (editando) {
         await editarRifa(db, usuario!.id, editando, datos);
         await avisar({ titulo: 'Guardado correctamente.', tipo: 'exito' });
-        router.back();
+        volver(router)();
       } else {
         const nuevo = await crearRifa(db, usuario!.id, datos);
         await avisar({ titulo: tipo === 'pollada' ? 'Pollada creada' : 'Rifa creada', mensaje: `El talonario del 1 al ${v.total} está listo. Ahora reparte números a tus vendedores o empieza a vender.`, tipo: 'exito', textoAceptar: 'Ver talonario' });
@@ -99,7 +99,7 @@ export default function FormRifa() {
 
   return (
     <Pantalla
-      encabezado={<EncabezadoApp titulo={editando ? 'Editar' : pollada ? 'Nueva pollada' : 'Nueva rifa'} subtitulo={editando ? nombre : 'Premio, precio y talonario'} onAtras={() => router.back()} />}
+      encabezado={<EncabezadoApp titulo={editando ? 'Editar' : pollada ? 'Nueva pollada' : 'Nueva rifa'} subtitulo={editando ? nombre : 'Premio, precio y talonario'} onAtras={volver(router)} />}
       pie={<BotonDegradado texto={editando ? 'Guardar cambios' : pollada ? 'Crear pollada' : 'Crear rifa'} icono="checkmark-circle-outline" onPress={guardar} cargando={guardando} deshabilitado={!cargado} />}
     >
       {!cargado ? (
