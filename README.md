@@ -29,7 +29,7 @@ Hoy está **programada y ejecutada en su versión web** (las capturas salen de a
 ## 🎬 Vista rápida
 
 <p align="center">
-  <img src="docs/screenshots/inicio.png" width="320" alt="Inicio de RifaFácil para la organizadora: total recaudado de Bs 3.030,00, por cobrar, por rendir y accesos a nueva rifa, cobrar, entregas, estadísticas, historial y reclamos" />
+  <img src="docs/screenshots/inicio-vista.png" width="85%" alt="Inicio de RifaFácil para la organizadora (parte superior): total recaudado de Bs 3.030,00, por cobrar, por rendir y accesos a nueva rifa, cobrar, entregas, estadísticas, historial y reclamos" />
 </p>
 
 <sub>Capturas reales de la app ejecutada en su versión web con `npx expo start --web` (Chromium headless, 390×844 a doble densidad) y los datos de la demo. En Android o iOS pueden verse con pequeñas diferencias.</sub>
